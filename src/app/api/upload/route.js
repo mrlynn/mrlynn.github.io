@@ -24,6 +24,8 @@ export async function POST(request) {
     // Upload to Vercel Blob Storage
     const blob = await put(file.name, file, {
       access: 'public',
+      // Off by default since @vercel/blob 1.0; without it, a repeated filename fails.
+      addRandomSuffix: true,
     });
 
     return NextResponse.json({
