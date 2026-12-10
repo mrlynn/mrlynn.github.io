@@ -1,0 +1,149 @@
+---
+title: "Strategy Lab: Test a Trading Idea Before It Costs You Anything"
+description: "A personal lab for stock trading ideas. Write the rules, backtest them on ten years of daily prices with real costs and a test period they never saw, run them forward on play money, and ask a local AI on your Mac what happened. It never places an order."
+date: "2026-12-10T12:00:00"
+author: "Michael Lynn"
+image: "/images/projects/strategy-lab.jpg"
+tags: ["Next.js", "TypeScript", "MongoDB", "Ollama", "Local LLM", "AI", "Electron", "macOS", "Backtesting", "Finance"]
+color: "#1E7BE0"
+category: "project"
+private: false
+featured: true
+screenshots: [
+  "/images/projects/strategy-lab/market-hub.jpg",
+  "/images/projects/strategy-lab/editor.jpg",
+  "/images/projects/strategy-lab/backtest.jpg",
+  "/images/projects/strategy-lab/today.jpg",
+  "/images/projects/strategy-lab/pot.jpg",
+  "/images/projects/strategy-lab/chart.jpg",
+  "/images/projects/strategy-lab/buy-check.jpg",
+  "/images/projects/strategy-lab/ask-ai.jpg",
+  "/images/projects/strategy-lab/congress.jpg"
+]
+technologies: ["Next.js (App Router)", "Material UI", "TypeScript", "MongoDB time series collections", "Node worker with a MongoDB job queue", "Ollama + Qwen 4 (local)", "TradingView Lightweight Charts", "Electron", "Alpaca, FRED and SEC EDGAR data"]
+---
+
+<img
+  src="/images/projects/strategy-lab/icon.png"
+  alt="The Strategy Lab app icon: a white line chart climbing to a yellow dot on a blue rounded square"
+  width="96"
+  height="96"
+  style={{ display: 'block', marginBottom: '8px' }}
+/>
+
+# Strategy Lab: Test a Trading Idea Before It Costs You Anything
+
+**Platform:** Mac app (Electron), or any browser on your own machine · **Status:** working daily, not released yet
+
+I have trading ideas the way most people do. Something like "buy when the 50-day average crosses above the 200-day, and get out on a 10% trailing stop." Then I either do nothing with it, or I try it in a spreadsheet that falls apart the moment the rule has a third condition. The retail backtesting sites I tried weren't much better, because none of them would tell me how they filled orders, and a strategy that looks great because the simulator bought at the day's low isn't telling you anything.
+
+Strategy Lab is the tool I wanted instead. You write the idea as explicit rules, test it on ten years of daily prices with commissions and slippage, run it forward on pretend money, and check every evening what the rules say. It reports what happened. It doesn't recommend anything, and it has no way to place a real order.
+
+Here's the whole thing in 87 seconds. Every price, holding and stock award in it is made up, and a badge in the corner says so the whole time. The Congress trades are real public filings.
+
+<video
+  src="/images/projects/strategy-lab/brag.mp4"
+  poster="/images/projects/strategy-lab/brag-poster.jpg"
+  controls
+  playsInline
+  preload="metadata"
+  style={{ width: '100%', borderRadius: '8px', border: '1px solid #222', background: '#0b1020' }}
+/>
+
+## Writing the rules
+
+A strategy is a JSON document: what it trades, which indicators it uses, the conditions to buy and sell, stops, position sizing and costs. You don't have to write the JSON. The rule builder lays each condition out as "this, test, that", for example the closing price is above the 200-day simple moving average, and a panel on the right keeps a plain-English version of the whole strategy up to date as you edit. If the builder can't express something, the JSON tab can, and the builder says so instead of quietly dropping it.
+
+![The strategy editor for "Ride the strongest sectors": the tickers it trades, two moving-average indicators, a parameter, three buy conditions and one sell condition, with a plain-English summary on the right](/images/projects/strategy-lab/editor.jpg)
+
+Mistakes come back pointing at the exact spot. Try to compare today's close with tomorrow's and you get `rules.entry[0].left.offset: offset can't be negative: that would read the future`. There are five ready-made examples to start from, each with a note on the idea behind it and what to look for in the results.
+
+Every time you run a backtest the rules are saved as a new numbered version, and versions are never edited afterward. So a result from three weeks ago always points at exactly the rules that produced it.
+
+## A backtest you can check by hand
+
+This was the part I cared most about getting right. Rules are checked after each day's close and orders fill at the next day's open, plus 5 basis points of slippage and a commission. The engine asserts that every fill lands on a later day than the signal that caused it. Rules read prices through a view that refuses to hand over later bars, and the rule format has no way to name tomorrow at all.
+
+I didn't want to take that on faith, so there are tests for it. Each indicator has one that removes every day after day N and checks its value on day N doesn't change. Another changes every price after a cut-off date and checks that no decision before the cut-off moves. There are about 290 tests in total, and the look-ahead ones are the ones I'd least like to lose.
+
+![A backtest result for "Trend filter on SPY", led by a verdict of "not convincing yet": it held up, but simply holding SPY did better with no work. Below are whole-run returns for the strategy and for SPY, the trade count and the rules in plain English](/images/projects/strategy-lab/backtest.jpg)
+
+Every run splits time in two. The first 70% of trading days is the training period, where you're allowed to fiddle with the parameters. The last 30% is a test period the rules never saw. The result page puts the two side by side next to just holding SPY, and the verdict at the top says plainly when a strategy fell apart in the test period, which is what overfitting looks like. The trend filter above didn't fall apart. It just made 2.4% a year in the test period while SPY made 9.5%, and the page says that's not worth the effort.
+
+Below the verdict are account value and drawdown charts, a month-by-month table, and every trade with the reason it was bought and sold. From the command line, a run also writes a CSV with one row per day: raw and adjusted prices, every indicator value, the signal, cash and account value. I checked the first moving-average strategy against a spreadsheet row by row before building anything else on top of it.
+
+Prices are stored raw, the way they traded, and splits and dividends are kept separately and applied when a run starts. So a 4-for-1 split doesn't look like a 75% crash to the rules, while share counts and cash still use the dollars you'd really have paid. Each run records a data snapshot time too, which means rerunning an old backtest gives the same trades even after new prices and corporate actions arrive.
+
+## Every evening, and with pretend money
+
+The point of a backtest is to decide whether an idea is worth following. Once one is, you can follow it on the Today page. Each evening after new prices arrive the worker checks every rule you follow and writes down what it would do at tomorrow's open: buy, sell, keep holding or stay out. Each one carries its own test record so you don't forget how it did out of sample.
+
+![The Today page after the Dec 4 close: a summary of what you own, "No buy or sell signals tonight", and the trend filter on SPY with a "Mixed test record" tag and its signal of "Keep holding"](/images/projects/strategy-lab/today.jpg)
+
+Play-money pots go one step further. Start a pot with $10,000 of pretend money and one or more strategies, and the lab trades it for you every day from then on, filling at the next open with the same slippage and costs as the backtest. The number that matters is the pot against the same money left in SPY, so that's the comparison it leads with.
+
+![A $10,000 play-money pot running "Ride the strongest sectors": pot value, the same money in SPY, worst drop so far and trades finished, then orders for the next open and the strategy's backtest summary and main risk](/images/projects/strategy-lab/pot.jpg)
+
+## The market hub
+
+Once setup is done the app opens on a market hub. The top is a pulse of the S&P 500, Nasdaq, Dow, small caps, the 10-year yield, the VIX, oil, gold, the dollar and Bitcoin, each with the day's move, a month's line, a sentence on what it is, and where the number came from. Index levels and yields come from the St. Louis Fed's free FRED data, which publishes the morning after. Until then a fund stands in, and the tile says so.
+
+![The Market hub: ten market pulse tiles with sparklines, "Today's story" written by the local model with cited facts and the headlines behind it, a "Learn one thing" card on Fed meetings, a sector heatmap and the coming week's Fed, inflation and earnings dates](/images/projects/strategy-lab/market-hub.jpg)
+
+Under that the local model writes a short story of the day from the market headlines, citing the numbers it used. There's a heatmap of the eleven sector funds, the Fed, inflation and jobs dates through 2027, and earnings dates for stocks you hold. Further down it gets personal: what you own against the S&P 500, signals from your rules, price alerts, and Congress trades in your stocks.
+
+## Researching a stock
+
+Any US stock or fund has its own page. The chart uses TradingView's Lightweight Charts, with candles, moving averages, Bollinger Bands, RSI and MACD that you tick on and off, and every indicator has a one-line explanation on hover.
+
+![An AAPL chart over one year with candles, the 50- and 200-day averages, volume and RSI below, a tooltip explaining RSI, and the range's change, highest, lowest, worst drop and average volume underneath](/images/projects/strategy-lab/chart.jpg)
+
+There's a What if section beside it: what a lump sum or monthly investment would have become, how far it could plausibly drop, and how the stock did through each big market move since 2018, next to the S&P 500.
+
+![A "Past rough patches" table for AAPL covering the late-2018 sell-off, the COVID crash and rebound, the 2022 bear market, the 2023 recovery and the spring 2025 tariff scare, with AAPL against the S&P 500, its worst drop and when it got back to its starting price](/images/projects/strategy-lab/what-if.jpg)
+
+The news section pulls articles and press releases from Alpaca and filings from SEC EDGAR, including insider trades read line by line from Form 4. The local model reads each item and writes what happened, why it might matter, how big and how long, how sure it is, and the case against. It never says buy or sell, and any number it writes that isn't in the source gets flagged.
+
+![A Smart Sand earnings press release opened to its AI reading: what happened, why it might matter, "leans good" with moderate size and medium confidence, the case against, and a word to know](/images/projects/strategy-lab/news.jpg)
+
+## Thinking of buying?
+
+This page exists because of a habit I'd like to break, which is buying something right after it's had a big run. Type a ticker and an amount and it shows where today's price sits against the stock's own past, then finds the earlier days that looked most like today and shows what happened after them, next to what happened after any day at all.
+
+![For $5,000 of NVDA: what happened after the 25 most similar earlier days, a year, three months and six months later, next to the same from any day and from the S&P 500, then the matched days themselves and every one-year stretch of NVDA against the S&P 500](/images/projects/strategy-lab/buy-check.jpg)
+
+It also shows how the buy would change your concentration, counting unvested stock awards, which was the number that surprised me most the first time I saw it about my own money. A box at the bottom says this is evidence about the past and not advice. I mean that, because 24 similar days is a small sample.
+
+## What you own
+
+You can import holdings from an E\*TRADE export, either the portfolio CSV or the stock plan workbook, or type them in. The import shows a preview of every row before saving and keeps only the last four digits of account numbers. Stock awards get their own page with the vesting schedule, and unvested shares are kept out of "what you own" until they vest. Everything stays in your own MongoDB.
+
+![What I own: worth now, today's change, gain since you bought, and a table of holdings with shares, price paid, latest price and each one's share of the total](/images/projects/strategy-lab/holdings.jpg)
+
+## Ask AI, running on the Mac
+
+Ask AI runs on a local model through Ollama, so nothing leaves the computer and there's no bill. Qwen 4 is the default if you have 48 GB of memory, and Settings suggests a smaller Gemma model if you don't. There's an optional switch to Claude for people who want better answers and don't mind a few cents. It has a monthly spending cap, strips anything that looks like an account number, and hides your dollar amounts unless you turn that off.
+
+I didn't want a model doing arithmetic about anyone's money. So the app works out every number first, from trends and drawdowns to past backtests and "what happened after this setup before", and hands the model a numbered fact sheet. Answers cite facts as chips you can hover, the full sheet is one click away, and a number in the answer that isn't on the sheet gets a warning under it. A test bench asks 30 fixed questions against your own data and scores a model on picking the right lookups, valid citations, made-up numbers and advice.
+
+![Ask AI testing "buy SPY after it drops 10% in a month, sell after a 15% gain": a plain verdict that it made less than holding SPY, the whole-period and test-period numbers with cited facts, and a chart of the account against holding SPY with the test period marked](/images/projects/strategy-lab/ask-ai.jpg)
+
+"Test a hunch" is the part I use most. You describe an idea in a sentence, the model writes it in a small rule vocabulary constrained by a JSON Schema, and the app compiles that into the real rule format with its own costs and sizing. It shows you the exact rules and anything the model had to guess before it runs a normal backtest with the training and test split. If you like the result, one button saves it as a strategy.
+
+## Congress trades
+
+Members of Congress have to report stock trades under the STOCK Act, and the reports are public. The worker downloads them every evening from the House Clerk and the Senate's eFD site and reads each report's PDF by text position. Paper filings are scanned images, so those get a link instead. One search box covers names, tickers, companies and states or seats, and `pelosi nvda` finds exactly what you'd expect.
+
+![What politicians trade: an explanation of the STOCK Act and reporting delays, the people you follow, a search box with filters for trades or people, buys or sells, chamber, party, period and amount, and three NVDA purchases with their reporting delays](/images/projects/strategy-lab/congress.jpg)
+
+Each person's page has a copy test. It puts $1,000 into each reported purchase at the open after the report went public, never on the trade date, since nobody outside knew about the trade until then, and compares that with the same money in SPY on the same days. Their own trade-date timing is shown as the upper bound nobody could have matched, and from there you can start a play-money pot that copies them from today on.
+
+## How it's put together
+
+It's a TypeScript monorepo of about 59,000 lines. The Next.js app with Material UI never runs a backtest itself. It writes a job document to MongoDB, and a separate Node worker claims it with a 60-second lease, renews the lease while it works, and writes progress back to the same document for the page to follow. If the worker dies mid-job the lease runs out and the job is picked up again. The same worker does the nightly work after the close: prices, signals, play-money pots, the market hub, news, Congress filings and the S&P 500 screener.
+
+The backtest engine is its own package with no I/O, which is what makes runs reproducible. Daily bars live in a MongoDB time series collection keyed on symbol and date, and strategy versions are insert-only. Market data is free: daily bars back to 2016 from Alpaca's free plan, macro series from FRED, filings from EDGAR. Tiingo is an optional second source that a `data:check` script compares against.
+
+Setting it up used to take an afternoon of copying keys into a file, so now `npm run setup` walks through it. It installs what's missing, sets up MongoDB locally or on Atlas, explains each free account with a link, tests each key the moment you paste it, and writes the settings file. `npm run doctor` checks the whole setup and changes nothing. For everyday use there's a Mac app. Double-click it and it starts the web app and the worker, opens its own window, and stops both when you quit. After a `git pull` the next launch rebuilds itself.
+
+The first commit was on the morning of December 7, and this is December 10. There have been 84 commits since, every one of them with Claude as co-author. Strategy Lab isn't public yet. If you'd like to try it, [get in touch](/contact).
