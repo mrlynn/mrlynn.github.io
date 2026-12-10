@@ -38,11 +38,11 @@ const RULE = '#333336';
 
 export default async function ProjectOpengraphImage(props) {
   const params = await props.params;
-  const [project, groteskRegular, groteskSemiBold, mono] = await Promise.all([
+  const [project, interRegular, interSemiBold, interMedium] = await Promise.all([
     getPostBySlug(params.slug),
-    loadFont('FamiljenGrotesk-Regular.ttf'),
-    loadFont('FamiljenGrotesk-SemiBold.ttf'),
-    loadFont('FragmentMono-Regular.ttf'),
+    loadFont('Inter-Regular.otf'),
+    loadFont('InterDisplay-SemiBold.otf'),
+    loadFont('Inter-Medium.otf'),
   ]);
 
   const title = project?.title || 'Project';
@@ -67,9 +67,9 @@ export default async function ProjectOpengraphImage(props) {
         <div
           style={{
             display: 'flex',
-            fontFamily: 'Fragment Mono',
-            fontSize: 22,
-            letterSpacing: 2,
+            fontFamily: 'Inter',
+            fontWeight: 500,
+            fontSize: 24,
             color: ACCENT,
           }}
         >
@@ -80,9 +80,9 @@ export default async function ProjectOpengraphImage(props) {
           <div
             style={{
               display: 'flex',
-              fontFamily: 'Familjen Grotesk',
+              fontFamily: 'Inter',
               fontWeight: 600,
-              letterSpacing: -2,
+              letterSpacing: -1.5,
               fontSize: titleSize,
               lineHeight: 1.04,
               color: INK,
@@ -97,11 +97,12 @@ export default async function ProjectOpengraphImage(props) {
                   key={tech}
                   style={{
                     display: 'flex',
-                    fontFamily: 'Fragment Mono',
+                    fontFamily: 'Inter',
+                    fontWeight: 500,
                     fontSize: 22,
                     color: MUTED,
                     border: `2px solid ${RULE}`,
-                    borderRadius: 4,
+                    borderRadius: 999,
                     padding: '8px 20px',
                   }}
                 >
@@ -118,7 +119,7 @@ export default async function ProjectOpengraphImage(props) {
             style={{
               display: 'flex',
               justifyContent: 'space-between',
-              fontFamily: 'Familjen Grotesk',
+              fontFamily: 'Inter',
               fontSize: 26,
               color: MUTED,
             }}
@@ -132,9 +133,9 @@ export default async function ProjectOpengraphImage(props) {
     {
       ...size,
       fonts: [
-        { name: 'Familjen Grotesk', data: groteskRegular, weight: 400, style: 'normal' },
-        { name: 'Familjen Grotesk', data: groteskSemiBold, weight: 600, style: 'normal' },
-        { name: 'Fragment Mono', data: mono, weight: 400, style: 'normal' },
+        { name: 'Inter', data: interRegular, weight: 400, style: 'normal' },
+        { name: 'Inter', data: interMedium, weight: 500, style: 'normal' },
+        { name: 'Inter', data: interSemiBold, weight: 600, style: 'normal' },
       ],
     }
   );

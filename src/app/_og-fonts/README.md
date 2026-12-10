@@ -15,19 +15,22 @@ swap the card to a fallback face.
 
 | File | Face | Upstream |
 | --- | --- | --- |
-| `FamiljenGrotesk-Regular.ttf` | Familjen Grotesk 400 (body, matches the site) | [Google Fonts](https://fonts.google.com/specimen/Familjen+Grotesk) |
-| `FamiljenGrotesk-SemiBold.ttf` | Familjen Grotesk 600 (titles) | [Google Fonts](https://fonts.google.com/specimen/Familjen+Grotesk) |
-| `FragmentMono-Regular.ttf` | Fragment Mono 400 (labels and tech chips) | [Google Fonts](https://fonts.google.com/specimen/Fragment+Mono) |
+| `Inter-Regular.otf` | Inter 400 (body, matches the site) | [rsms/inter](https://github.com/rsms/inter) |
+| `Inter-Medium.otf` | Inter 500 (labels and tech chips) | [rsms/inter](https://github.com/rsms/inter) |
+| `InterDisplay-SemiBold.otf` | Inter Display 600 (titles) | [rsms/inter](https://github.com/rsms/inter) |
 
-Both families are licensed under the SIL Open Font License 1.1.
+Inter is licensed under the SIL Open Font License 1.1.
 
-Satori doesn't handle variable fonts, so these are the static single-weight
-instances Google Fonts serves as `.ttf` (request the `css2` API without a
-browser user agent and it links TTFs rather than WOFF2).
+These are static CFF (`.otf`) instances, subset to Latin-1 plus general
+punctuation, arrows and a few symbols with `pyftsubset` to keep them around 60 KB
+each. If a title needs a character outside that range, re-subset from the full
+upstream files.
 
-## These files are not the upstream downloads — do not replace them with one
+## Composite glyphs (applies to TrueType files only)
 
-Every glyph here has been decomposed to simple outlines. **Satori mis-places the
+The Inter files are CFF-outline OpenType, which has no composite glyphs, so the
+problem below can't happen with them. It applies if a TrueType (`glyf`) face is
+ever added here: decompose every glyph to simple outlines first. **Satori mis-places the
 components of composite glyphs**, so a composite renders as its pieces scattered
 across the line: the plus in "Voyage 4 + Claude" came out as a floating bar with
 a stray vertical stem beside the next letter.
