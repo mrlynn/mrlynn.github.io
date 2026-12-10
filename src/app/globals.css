@@ -33,12 +33,12 @@ a {
  */
 html[data-theme='light'],
 html[data-theme='light'] body {
-  background-color: #efeee8;
+  background-color: #ffffff;
 }
 
 html[data-theme='dark'],
 html[data-theme='dark'] body {
-  background-color: #131512;
+  background-color: #000000;
 }
 
 /*
@@ -54,18 +54,18 @@ html[data-theme='dark'] body {
   top: 0;
   z-index: 2000;
   padding: 0.75rem 1.25rem;
-  border-radius: 0 0 4px 0;
-  font-family: var(--font-sans), system-ui, sans-serif;
+  border-radius: 0 0 10px 0;
+  font-family: -apple-system, BlinkMacSystemFont, var(--font-sans), system-ui, sans-serif;
   font-size: 0.95rem;
   font-weight: 600;
   text-decoration: none;
-  background-color: #e8c547;
-  color: #131512;
+  background-color: #0071e3;
+  color: #ffffff;
 }
 
 .skip-link:focus {
   left: 0;
-  outline: 3px solid #131512;
+  outline: 3px solid #1d1d1f;
   outline-offset: 2px;
 }
 
@@ -83,11 +83,11 @@ html[data-theme='dark'] body {
 .skip-link:hover,
 .skip-link:focus,
 .skip-link:focus:hover {
-  color: #131512;
+  color: #ffffff;
 }
 
 html[data-theme='dark'] .skip-link:focus {
-  outline-color: #e8e6dc;
+  outline-color: #f5f5f7;
 }
 
 /* <main> takes focus programmatically when the skip link is used; it should not

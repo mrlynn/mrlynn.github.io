@@ -55,12 +55,10 @@ export function BlogLayout({
           <Typography
             component="p"
             sx={{
-              fontFamily: 'var(--font-mono), monospace',
-              fontSize: '0.72rem',
-              letterSpacing: '0.16em',
-              textTransform: 'uppercase',
-              color: theme.palette.primary.main,
-              mb: 2.5,
+              fontSize: '0.9375rem',
+              fontWeight: 500,
+              color: theme.palette.text.secondary,
+              mb: 2,
             }}
           >
             {[formattedDate, author].filter(Boolean).join(' · ')}
