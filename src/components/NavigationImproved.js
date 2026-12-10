@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   AppBar,
   Toolbar,
@@ -8,59 +8,73 @@ import {
   IconButton,
   Box,
   Container,
-  useMediaQuery,
-  useTheme as useMuiTheme,
   Drawer,
   List,
   ListItemButton,
   ListItemText,
-  Typography,
+  useTheme as useMuiTheme,
 } from '@mui/material';
 import {
   Menu as MenuIcon,
   Close as CloseIcon,
-  LightMode,
-  DarkMode,
+  LightModeOutlined,
+  DarkModeOutlined,
 } from '@mui/icons-material';
-import { usePathname, useRouter } from 'next/navigation';
+import NextLink from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useTheme as useCustomTheme } from '../theme/ThemeContext';
-import Image from 'next/image';
-import { motion } from 'framer-motion';
 import { NAV_ITEMS, isNavItemActive } from '../lib/navigation';
 
-const MotionBox = motion(Box);
+/**
+ * A slim, translucent bar: the name on the left, four destinations and one
+ * action on the right. No logo tile, no underline animation. The active page is
+ * marked by full-strength text; the others sit at reduced opacity.
+ */
+const NAV_HEIGHT = { xs: 56, md: 52 };
 
 const NavigationImproved = () => {
-  const router = useRouter();
   const pathname = usePathname();
   const theme = useMuiTheme();
   const { isDarkMode, toggleTheme } = useCustomTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const ink = theme.palette.text.primary;
 
-  const handleNavigation = (path) => {
-    router.push(path);
+  // Close the drawer whenever the route changes.
+  useEffect(() => {
     setMobileMenuOpen(false);
-  };
+  }, [pathname]);
 
   const themeToggle = (
     <IconButton
       onClick={toggleTheme}
-      sx={{
-        borderRadius: '4px',
-        transition: 'all 0.2s',
-        border: `1px solid ${theme.palette.border.subtle}`,
-        '&:hover': {
-          background: theme.palette.surface.primary,
-          borderColor: theme.palette.primary.main,
-        },
-      }}
+      size="small"
+      sx={{ color: ink, opacity: 0.8, '&:hover': { opacity: 1 } }}
       aria-label={isDarkMode ? 'Switch to light theme' : 'Switch to dark theme'}
     >
-      {isDarkMode
-        ? <LightMode sx={{ fontSize: 20, color: theme.palette.secondary.main }} />
-        : <DarkMode sx={{ fontSize: 20 }} />}
+      {isDarkMode ? <LightModeOutlined sx={{ fontSize: 18 }} /> : <DarkModeOutlined sx={{ fontSize: 18 }} />}
     </IconButton>
+  );
+
+  const contactButton = (sx) => (
+    <Button
+      component={NextLink}
+      href="/contact"
+      disableElevation
+      sx={{
+        px: 1.75,
+        py: 0.5,
+        minHeight: 30,
+        fontSize: '0.8125rem',
+        fontWeight: 500,
+        whiteSpace: 'nowrap',
+        background: ink,
+        color: theme.palette.background.default,
+        '&:hover': { background: ink, opacity: 0.85, textDecoration: 'none' },
+        ...sx,
+      }}
+    >
+      Get in touch
+    </Button>
   );
 
   return (
@@ -69,255 +83,122 @@ const NavigationImproved = () => {
         position="fixed"
         elevation={0}
         sx={{
-          background: isDarkMode
-            ? 'rgba(19, 21, 18, 0.88)'
-            : 'rgba(255, 255, 255, 0.88)',
-          backdropFilter: 'blur(20px) saturate(180%)',
-          WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+          background: isDarkMode ? 'rgba(22, 22, 23, 0.8)' : 'rgba(255, 255, 255, 0.8)',
+          backdropFilter: 'saturate(180%) blur(20px)',
+          WebkitBackdropFilter: 'saturate(180%) blur(20px)',
           borderBottom: `1px solid ${theme.palette.border.subtle}`,
+          color: ink,
         }}
       >
         <Container maxWidth="lg">
           <Toolbar
             disableGutters
-            sx={{
-              justifyContent: 'space-between',
-              gap: 2,
-              minHeight: { xs: 64, md: 72 },
-            }}
+            sx={{ gap: { xs: 1, md: 3.5 }, minHeight: NAV_HEIGHT, height: NAV_HEIGHT }}
           >
-            {/* Logo — doubles as the Home link */}
-            <MotionBox
-              component="a"
+            <Box
+              component={NextLink}
               href="/"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+              aria-label="Michael Lynn, home"
               sx={{
-                display: 'flex',
-                alignItems: 'center',
-                cursor: 'pointer',
-                textDecoration: 'none',
-                flexShrink: 0,
+                mr: 'auto',
+                color: ink,
+                fontWeight: 600,
+                fontSize: '1rem',
+                letterSpacing: '-0.015em',
+                whiteSpace: 'nowrap',
+                '&:hover': { color: ink, textDecoration: 'none' },
               }}
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavigation('/');
-              }}
-              aria-label="Michael Lynn — home"
             >
-              <Box
-                sx={{
-                  width: 34,
-                  height: 34,
-                  borderRadius: '4px',
-                  background: theme.palette.background.gradientAccent,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0,
-                }}
+              Michael Lynn
+            </Box>
+
+            {/* Desktop */}
+            <Box
+              component="nav"
+              aria-label="Primary"
+              sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 3.5 }}
+            >
+              {NAV_ITEMS.map((item) => {
+                const isActive = isNavItemActive(pathname, item);
+                return (
+                  <Box
+                    key={item.path}
+                    component={NextLink}
+                    href={item.path}
+                    aria-current={isActive ? 'page' : undefined}
+                    sx={{
+                      color: ink,
+                      fontSize: '0.875rem',
+                      fontWeight: isActive ? 600 : 400,
+                      opacity: isActive ? 1 : 0.78,
+                      transition: 'opacity 150ms',
+                      '&:hover': { opacity: 1, color: ink, textDecoration: 'none' },
+                    }}
+                  >
+                    {item.label}
+                  </Box>
+                );
+              })}
+            </Box>
+            <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 1 }}>
+              {contactButton()}
+              {themeToggle}
+            </Box>
+
+            {/* Mobile */}
+            <Box sx={{ display: { xs: 'flex', md: 'none' }, alignItems: 'center', gap: 0.5 }}>
+              {themeToggle}
+              <IconButton
+                onClick={() => setMobileMenuOpen((open) => !open)}
+                sx={{ color: ink }}
+                aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={mobileMenuOpen}
               >
-                <Image
-                  src="/letter-m-circle.svg"
-                  alt=""
-                  width={20}
-                  height={20}
-                  style={{ filter: 'brightness(0)' }}
-                />
-              </Box>
-              <Typography
-                component="span"
-                sx={{
-                  ml: 1.5,
-                  fontFamily: 'var(--font-sans), "Helvetica Neue", Arial, sans-serif',
-                  fontWeight: 600,
-                  fontSize: '1.15rem',
-                  letterSpacing: '-0.01em',
-                  color: theme.palette.text.primary,
-                  display: { xs: 'none', sm: 'block' },
-                  whiteSpace: 'nowrap',
-                }}
-              >
-                Michael Lynn
-              </Typography>
-            </MotionBox>
-
-            {/* Desktop navigation */}
-            {!isMobile && (
-              <Box
-                component="nav"
-                aria-label="Primary"
-                sx={{ display: 'flex', alignItems: 'center', gap: 0.25 }}
-              >
-                {NAV_ITEMS.map((item) => {
-                  const isActive = isNavItemActive(pathname, item);
-                  return (
-                    <Button
-                      key={item.path}
-                      href={item.path}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleNavigation(item.path);
-                      }}
-                      aria-current={isActive ? 'page' : undefined}
-                      sx={{
-                        px: 1.75,
-                        py: 1,
-                        color: isActive
-                          ? theme.palette.primary.main
-                          : theme.palette.text.primary,
-                        position: 'relative',
-                        fontWeight: isActive ? 600 : 500,
-                        fontSize: '0.9375rem',
-                        borderRadius: '4px',
-                        whiteSpace: 'nowrap',
-                        '&::before': {
-                          content: '""',
-                          position: 'absolute',
-                          bottom: 6,
-                          left: '50%',
-                          transform: 'translateX(-50%)',
-                          width: isActive ? '20px' : '0px',
-                          height: '2px',
-                          background: theme.palette.primary.main,
-                          borderRadius: '2px',
-                          transition: 'width 0.25s',
-                        },
-                        '&:hover': {
-                          background: theme.palette.surface.primary,
-                          color: theme.palette.primary.main,
-                          '&::before': { width: '20px' },
-                        },
-                      }}
-                    >
-                      {item.label}
-                    </Button>
-                  );
-                })}
-
-                <Button
-                  variant="contained"
-                  disableElevation
-                  href="/contact"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavigation('/contact');
-                  }}
-                  sx={{
-                    ml: 1.5,
-                    px: 2,
-                    py: 0.9,
-                    borderRadius: '4px',
-                    fontSize: '0.875rem',
-                    fontWeight: 600,
-                    whiteSpace: 'nowrap',
-                  }}
-                >
-                  Book a call
-                </Button>
-
-                <Box sx={{ ml: 1 }}>{themeToggle}</Box>
-              </Box>
-            )}
-
-            {/* Mobile controls */}
-            {isMobile && (
-              <Box sx={{ display: 'flex', gap: 1 }}>
-                {themeToggle}
-                <IconButton
-                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                  sx={{
-                    color: theme.palette.text.primary,
-                    borderRadius: '4px',
-                    border: `1px solid ${theme.palette.border.subtle}`,
-                    '&:hover': {
-                      background: theme.palette.surface.primary,
-                      borderColor: theme.palette.primary.main,
-                    },
-                  }}
-                  aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-                  aria-expanded={mobileMenuOpen}
-                >
-                  {mobileMenuOpen ? <CloseIcon /> : <MenuIcon />}
-                </IconButton>
-              </Box>
-            )}
+                {mobileMenuOpen ? <CloseIcon /> : <MenuIcon />}
+              </IconButton>
+            </Box>
           </Toolbar>
         </Container>
       </AppBar>
 
-      {/* Mobile drawer — mirrors the desktop nav exactly */}
       <Drawer
-        anchor="right"
+        anchor="top"
         open={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
         sx={{
           '& .MuiDrawer-paper': {
-            width: 300,
-            background: isDarkMode
-              ? 'rgba(19, 21, 18, 0.98)'
-              : theme.palette.background.paper,
-            backdropFilter: 'blur(20px)',
-            borderLeft: `1px solid ${theme.palette.border.subtle}`,
+            background: theme.palette.background.default,
+            borderBottom: `1px solid ${theme.palette.border.subtle}`,
           },
         }}
       >
-        <Box sx={{ pt: 11, pb: 4, px: 3 }}>
-          <Typography
-            sx={{
-              fontFamily: 'var(--font-mono), monospace',
-              fontSize: '0.7rem',
-              color: theme.palette.primary.main,
-              letterSpacing: '0.16em',
-              textTransform: 'uppercase',
-              pb: 2,
-              mb: 1,
-              borderBottom: `1px solid ${theme.palette.border.subtle}`,
-            }}
-          >
-            Navigation
-          </Typography>
-
+        <Box sx={{ pt: 8, pb: 4, px: 3 }}>
           <List component="nav" aria-label="Primary" sx={{ px: 0 }}>
             {NAV_ITEMS.map((item) => {
               const isActive = isNavItemActive(pathname, item);
               return (
                 <ListItemButton
                   key={item.path}
-                  onClick={() => handleNavigation(item.path)}
+                  component={NextLink}
+                  href={item.path}
                   aria-current={isActive ? 'page' : undefined}
-                  sx={{
-                    mb: 0.5,
-                    borderRadius: '4px',
-                    background: isActive ? theme.palette.surface.primary : 'transparent',
-                    borderLeft: `2px solid ${isActive ? theme.palette.primary.main : 'transparent'}`,
-                    '&:hover': { background: theme.palette.surface.primary },
-                  }}
+                  sx={{ px: 0, py: 1, '&:hover': { background: 'transparent', textDecoration: 'none' } }}
                 >
                   <ListItemText
                     primary={item.label}
                     primaryTypographyProps={{
-                      fontWeight: isActive ? 600 : 500,
-                      color: isActive
-                        ? theme.palette.primary.main
-                        : theme.palette.text.primary,
-                      fontSize: '1rem',
+                      fontSize: '1.75rem',
+                      fontWeight: 600,
+                      letterSpacing: '-0.025em',
+                      color: ink,
+                      sx: { opacity: isActive ? 1 : 0.85 },
                     }}
                   />
                 </ListItemButton>
               );
             })}
           </List>
-
-          <Button
-            fullWidth
-            variant="contained"
-            disableElevation
-            onClick={() => handleNavigation('/contact')}
-            sx={{ mt: 2, py: 1.25, borderRadius: '4px', fontWeight: 600 }}
-          >
-            Book a call
-          </Button>
+          {contactButton({ mt: 3, px: 2.5, py: 1, fontSize: '1rem' })}
         </Box>
       </Drawer>
     </>

@@ -1,17 +1,15 @@
 /**
  * Single source of truth for site navigation.
  *
- * The header carries six primary destinations plus a persistent "Book a call"
- * action. Everything else — art, social, tools, feeds — is reachable from the
- * footer rather than an overflow menu, so nothing important hides behind a kebab.
+ * The header carries four destinations plus a "Get in touch" action. Work keeps
+ * the /projects URL so existing links and search rankings hold. Podcasts,
+ * consulting, art, social, tools and feeds are reachable from the footer.
  */
 
 export const NAV_ITEMS = [
-  { label: 'Projects', path: '/projects' },
+  { label: 'Work', path: '/projects' },
   { label: 'Writing', path: '/blog' },
   { label: 'Speaking', path: '/speaking' },
-  { label: 'Podcasts', path: '/podcasts' },
-  { label: 'Consulting', path: '/consulting' },
   { label: 'About', path: '/about' },
 ];
 
@@ -42,7 +40,7 @@ export const CONTACT_EMAIL = null;
 
 export const FOOTER_COLUMNS = [
   {
-    title: 'Projects',
+    title: 'Work',
     links: [
       { label: 'All projects', href: '/projects' },
       { label: 'Diagram generator', href: '/tools/generate-diagram' },
@@ -65,6 +63,7 @@ export const FOOTER_COLUMNS = [
       { label: 'Résumé', href: '/resume' },
       { label: 'Speaking', href: '/speaking' },
       { label: 'Podcasts', href: '/podcasts' },
+      { label: 'Consulting', href: '/consulting' },
       { label: 'Art', href: '/art' },
       { label: 'Social', href: '/social' },
     ],
