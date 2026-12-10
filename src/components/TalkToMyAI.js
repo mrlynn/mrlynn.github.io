@@ -87,7 +87,7 @@ function TypingIndicator({ isDark }) {
             width: 8,
             height: 8,
             borderRadius: '50%',
-            backgroundColor: isDark ? 'rgba(232, 197, 71, 0.6)' : '#c9a52b',
+            backgroundColor: isDark ? 'rgba(0, 113, 227, 0.6)' : '#0071e3',
           }}
         />
       ))}
@@ -107,15 +107,14 @@ function MarkdownMessage({ content, isDark, theme }) {
         '& li': { mb: 0.3 },
         '& strong': { fontWeight: 600 },
         '& code': {
-          fontFamily: 'var(--font-mono), monospace',
           fontSize: '0.8rem',
           px: 0.7,
           py: 0.2,
           borderRadius: 0.5,
-          background: isDark ? 'rgba(232, 197, 71, 0.1)' : 'rgba(201, 165, 43, 0.08)',
+          background: isDark ? 'rgba(0, 113, 227, 0.1)' : 'rgba(0, 113, 227, 0.08)',
         },
         '& a': {
-          color: isDark ? '#e8c547' : '#7d6200',
+          color: isDark ? '#2997ff' : '#0066cc',
           textDecoration: 'none',
           '&:hover': { textDecoration: 'underline' },
         },
@@ -141,7 +140,7 @@ function MarkdownMessage({ content, isDark, theme }) {
           background: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)',
         },
         '& pre': {
-          background: isDark ? 'rgba(0, 0, 0, 0.4)' : 'rgba(201, 165, 43, 0.04)',
+          background: isDark ? 'rgba(0, 0, 0, 0.4)' : 'rgba(0, 113, 227, 0.04)',
           borderRadius: 1,
           p: 1.5,
           overflow: 'auto',
@@ -205,10 +204,9 @@ function QuickLaunchTab({ isDark, theme }) {
       <Box
         sx={{
           p: 2,
-          borderRadius: '6px',
-          background: isDark ? 'rgba(0, 0, 0, 0.4)' : 'rgba(201, 165, 43, 0.03)',
-          border: `1px solid ${isDark ? 'rgba(201, 165, 43, 0.1)' : 'rgba(201, 165, 43, 0.08)'}`,
-          fontFamily: 'var(--font-mono), monospace',
+          borderRadius: '14px',
+          background: isDark ? 'rgba(0, 0, 0, 0.4)' : 'rgba(0, 113, 227, 0.03)',
+          border: `1px solid ${isDark ? 'rgba(0, 113, 227, 0.1)' : 'rgba(0, 113, 227, 0.08)'}`,
           fontSize: '0.75rem',
           color: theme.palette.text.secondary,
           lineHeight: 1.7,
@@ -217,7 +215,7 @@ function QuickLaunchTab({ isDark, theme }) {
           overflowY: 'auto',
           '&::-webkit-scrollbar': { width: 4 },
           '&::-webkit-scrollbar-thumb': {
-            background: isDark ? 'rgba(201, 165, 43, 0.3)' : 'rgba(201, 165, 43, 0.2)',
+            background: isDark ? 'rgba(0, 113, 227, 0.3)' : 'rgba(0, 113, 227, 0.2)',
             borderRadius: 4,
           },
         }}
@@ -237,9 +235,9 @@ function QuickLaunchTab({ isDark, theme }) {
               label={q}
               size="small"
               sx={{
-                background: isDark ? 'rgba(201, 165, 43, 0.08)' : 'rgba(201, 165, 43, 0.06)',
+                background: isDark ? 'rgba(0, 113, 227, 0.08)' : 'rgba(0, 113, 227, 0.06)',
                 color: theme.palette.text.secondary,
-                border: `1px solid ${isDark ? 'rgba(201, 165, 43, 0.15)' : 'rgba(201, 165, 43, 0.1)'}`,
+                border: `1px solid ${isDark ? 'rgba(0, 113, 227, 0.15)' : 'rgba(0, 113, 227, 0.1)'}`,
                 fontSize: '0.72rem',
                 cursor: 'default',
               }}
@@ -249,7 +247,7 @@ function QuickLaunchTab({ isDark, theme }) {
       </Box>
 
       {/* Compact LLM launch row */}
-      <Divider sx={{ borderColor: isDark ? 'rgba(201, 165, 43, 0.08)' : 'rgba(201, 165, 43, 0.05)', mb: 2 }} />
+      <Divider sx={{ borderColor: isDark ? 'rgba(0, 113, 227, 0.08)' : 'rgba(0, 113, 227, 0.05)', mb: 2 }} />
 
       {/* Copied confirmation */}
       {copied && (
@@ -264,11 +262,11 @@ function QuickLaunchTab({ isDark, theme }) {
             px: 1.5,
             py: 0.75,
             borderRadius: 1.5,
-            background: isDark ? 'rgba(232, 197, 71, 0.1)' : 'rgba(201, 165, 43, 0.07)',
-            border: `1px solid ${isDark ? 'rgba(232, 197, 71, 0.2)' : 'rgba(201, 165, 43, 0.15)'}`,
+            background: isDark ? 'rgba(0, 113, 227, 0.1)' : 'rgba(0, 113, 227, 0.07)',
+            border: `1px solid ${isDark ? 'rgba(0, 113, 227, 0.2)' : 'rgba(0, 113, 227, 0.15)'}`,
           }}
         >
-          <CheckIcon sx={{ fontSize: 14, color: isDark ? '#e8c547' : '#7d6200' }} />
+          <CheckIcon sx={{ fontSize: 14, color: isDark ? '#2997ff' : '#0066cc' }} />
           <Typography sx={{ fontSize: '0.75rem', color: theme.palette.text.primary, fontWeight: 500 }}>
             Prompt copied!
           </Typography>
@@ -506,7 +504,7 @@ function ChatTab({ isDark, theme }) {
           pr: 1,
           '&::-webkit-scrollbar': { width: 4 },
           '&::-webkit-scrollbar-thumb': {
-            background: isDark ? 'rgba(201, 165, 43, 0.3)' : 'rgba(201, 165, 43, 0.2)',
+            background: isDark ? 'rgba(0, 113, 227, 0.3)' : 'rgba(0, 113, 227, 0.2)',
             borderRadius: 4,
           },
         }}
@@ -525,20 +523,20 @@ function ChatTab({ isDark, theme }) {
               sx={{
                 p: 1.5,
                 maxWidth: '80%',
-                borderRadius: '6px',
+                borderRadius: '14px',
                 backgroundImage: 'none',
                 ...(msg.role === 'user'
                   ? {
                       background: isDark
-                        ? 'linear-gradient(135deg, rgba(201, 165, 43, 0.2), rgba(232, 197, 71, 0.15))'
-                        : 'linear-gradient(135deg, rgba(201, 165, 43, 0.12), rgba(232, 197, 71, 0.08))',
-                      border: `1px solid ${isDark ? 'rgba(232, 197, 71, 0.2)' : 'rgba(201, 165, 43, 0.15)'}`,
+                        ? 'linear-gradient(135deg, rgba(0, 113, 227, 0.2), rgba(0, 113, 227, 0.15))'
+                        : 'linear-gradient(135deg, rgba(0, 113, 227, 0.12), rgba(0, 113, 227, 0.08))',
+                      border: `1px solid ${isDark ? 'rgba(0, 113, 227, 0.2)' : 'rgba(0, 113, 227, 0.15)'}`,
                     }
                   : {
                       background: isDark
                         ? 'rgba(255, 255, 255, 0.04)'
-                        : 'rgba(201, 165, 43, 0.03)',
-                      border: `1px solid ${isDark ? 'rgba(201, 165, 43, 0.1)' : 'rgba(201, 165, 43, 0.08)'}`,
+                        : 'rgba(0, 113, 227, 0.03)',
+                      border: `1px solid ${isDark ? 'rgba(0, 113, 227, 0.1)' : 'rgba(0, 113, 227, 0.08)'}`,
                     }),
               }}
             >
@@ -570,14 +568,14 @@ function ChatTab({ isDark, theme }) {
                 size="small"
                 onClick={() => handleSuggestionClick(q)}
                 sx={{
-                  background: isDark ? 'rgba(201, 165, 43, 0.08)' : 'rgba(201, 165, 43, 0.06)',
+                  background: isDark ? 'rgba(0, 113, 227, 0.08)' : 'rgba(0, 113, 227, 0.06)',
                   color: theme.palette.text.secondary,
-                  border: `1px solid ${isDark ? 'rgba(201, 165, 43, 0.15)' : 'rgba(201, 165, 43, 0.1)'}`,
+                  border: `1px solid ${isDark ? 'rgba(0, 113, 227, 0.15)' : 'rgba(0, 113, 227, 0.1)'}`,
                   fontSize: '0.72rem',
                   cursor: 'pointer',
                   transition: 'all 0.15s',
                   '&:hover': {
-                    background: isDark ? 'rgba(201, 165, 43, 0.15)' : 'rgba(201, 165, 43, 0.1)',
+                    background: isDark ? 'rgba(0, 113, 227, 0.15)' : 'rgba(0, 113, 227, 0.1)',
                     transform: 'translateY(-1px)',
                   },
                 }}
@@ -592,10 +590,10 @@ function ChatTab({ isDark, theme }) {
               elevation={0}
               sx={{
                 p: 1.5,
-                borderRadius: '6px',
+                borderRadius: '14px',
                 backgroundImage: 'none',
-                background: isDark ? 'rgba(255, 255, 255, 0.04)' : 'rgba(201, 165, 43, 0.03)',
-                border: `1px solid ${isDark ? 'rgba(201, 165, 43, 0.1)' : 'rgba(201, 165, 43, 0.08)'}`,
+                background: isDark ? 'rgba(255, 255, 255, 0.04)' : 'rgba(0, 113, 227, 0.03)',
+                border: `1px solid ${isDark ? 'rgba(0, 113, 227, 0.1)' : 'rgba(0, 113, 227, 0.08)'}`,
               }}
             >
               <TypingIndicator isDark={isDark} />
@@ -633,17 +631,17 @@ function ChatTab({ isDark, theme }) {
           sx={{
             '& .MuiOutlinedInput-root': {
               fontSize: '0.85rem',
-              borderRadius: '4px',
+              borderRadius: '10px',
               height: 40,
-              backgroundColor: isDark ? 'rgba(0, 0, 0, 0.3)' : 'rgba(201, 165, 43, 0.02)',
+              backgroundColor: isDark ? 'rgba(0, 0, 0, 0.3)' : 'rgba(0, 113, 227, 0.02)',
               '& fieldset': {
-                borderColor: isDark ? 'rgba(201, 165, 43, 0.15)' : 'rgba(201, 165, 43, 0.12)',
+                borderColor: isDark ? 'rgba(0, 113, 227, 0.15)' : 'rgba(0, 113, 227, 0.12)',
               },
               '&:hover fieldset': {
-                borderColor: isDark ? 'rgba(232, 197, 71, 0.3)' : 'rgba(201, 165, 43, 0.25)',
+                borderColor: isDark ? 'rgba(0, 113, 227, 0.3)' : 'rgba(0, 113, 227, 0.25)',
               },
               '&.Mui-focused fieldset': {
-                borderColor: '#c9a52b',
+                borderColor: '#0071e3',
               },
             },
           }}
@@ -655,18 +653,18 @@ function ChatTab({ isDark, theme }) {
           sx={{
             minWidth: 44,
             height: 40,
-            borderRadius: '4px',
-            background: '#e8c547',
-            color: '#131512',
+            borderRadius: '10px',
+            background: '#0071e3',
+            color: '#ffffff',
             '&:hover': {
-              background: '#ebcb56',
+              background: '#2997ff',
             },
             '&.Mui-disabled': {
-              background: isDark ? 'rgba(201, 165, 43, 0.1)' : 'rgba(201, 165, 43, 0.08)',
+              background: isDark ? 'rgba(0, 113, 227, 0.1)' : 'rgba(0, 113, 227, 0.08)',
             },
           }}
         >
-          {loading ? <CircularProgress size={18} sx={{ color: '#131512' }} /> : <SendIcon sx={{ fontSize: 18 }} />}
+          {loading ? <CircularProgress size={18} sx={{ color: '#ffffff' }} /> : <SendIcon sx={{ fontSize: 18 }} />}
         </Button>
       </Box>
 
@@ -678,7 +676,6 @@ function ChatTab({ isDark, theme }) {
               fontSize: '0.68rem',
               color: input.length >= MAX_INPUT_LENGTH ? '#ef4444' : theme.palette.text.secondary,
               opacity: 0.7,
-              fontFamily: 'var(--font-mono), monospace',
             }}
           >
             {input.length}/{MAX_INPUT_LENGTH}
@@ -687,7 +684,7 @@ function ChatTab({ isDark, theme }) {
           <span />
         )}
         {remainingRequests !== null && (
-          <Typography sx={{ color: theme.palette.text.secondary, fontSize: '0.68rem', opacity: 0.5, fontFamily: 'var(--font-mono), monospace' }}>
+          <Typography sx={{ color: theme.palette.text.secondary, fontSize: '0.68rem', opacity: 0.5 }}>
             {remainingRequests} messages remaining
           </Typography>
         )}
@@ -717,26 +714,24 @@ export default function TalkToMyAI({ variant = 'full' }) {
             borderRadius: '8px',
             backgroundImage: 'none',
             background: isDark
-              ? 'rgba(201, 165, 43, 0.04)'
-              : 'rgba(201, 165, 43, 0.03)',
-            border: `1px solid ${isDark ? 'rgba(201, 165, 43, 0.12)' : 'rgba(201, 165, 43, 0.08)'}`,
+              ? 'rgba(0, 113, 227, 0.04)'
+              : 'rgba(0, 113, 227, 0.03)',
+            border: `1px solid ${isDark ? 'rgba(0, 113, 227, 0.12)' : 'rgba(0, 113, 227, 0.08)'}`,
             textAlign: 'center',
             transition: 'all 0.3s ease',
             '&:hover': {
-              borderColor: isDark ? 'rgba(232, 197, 71, 0.25)' : 'rgba(201, 165, 43, 0.2)',
-              boxShadow: isDark ? '0 0 20px rgba(232, 197, 71, 0.08)' : '0 4px 20px rgba(201, 165, 43, 0.08)',
+              borderColor: isDark ? 'rgba(0, 113, 227, 0.25)' : 'rgba(0, 113, 227, 0.2)',
+              boxShadow: isDark ? '0 0 20px rgba(0, 113, 227, 0.08)' : '0 4px 20px rgba(0, 113, 227, 0.08)',
             },
           }}
         >
           <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, mb: 2 }}>
-            <AutoAwesomeIcon sx={{ fontSize: 16, color: isDark ? '#e8c547' : '#7d6200' }} />
+            <AutoAwesomeIcon sx={{ fontSize: 16, color: isDark ? '#2997ff' : '#0066cc' }} />
             <Typography
               sx={{
                 fontSize: '0.7rem',
-                color: isDark ? 'rgba(232, 197, 71, 0.8)' : '#7d6200',
+                color: isDark ? 'rgba(0, 113, 227, 0.8)' : '#0066cc',
                 letterSpacing: 1.5,
-                textTransform: 'uppercase',
-                fontFamily: 'var(--font-mono), monospace',
                 fontWeight: 500,
               }}
             >
@@ -747,7 +742,6 @@ export default function TalkToMyAI({ variant = 'full' }) {
           <Typography
             variant="h5"
             sx={{
-              fontFamily: 'var(--font-sans), "Helvetica Neue", Arial, sans-serif',
               fontWeight: 600,
               color: theme.palette.text.primary,
               mb: 1.5,
@@ -776,9 +770,9 @@ export default function TalkToMyAI({ variant = 'full' }) {
                 label={q}
                 size="small"
                 sx={{
-                  background: isDark ? 'rgba(201, 165, 43, 0.08)' : 'rgba(201, 165, 43, 0.06)',
+                  background: isDark ? 'rgba(0, 113, 227, 0.08)' : 'rgba(0, 113, 227, 0.06)',
                   color: theme.palette.text.secondary,
-                  border: `1px solid ${isDark ? 'rgba(201, 165, 43, 0.15)' : 'rgba(201, 165, 43, 0.1)'}`,
+                  border: `1px solid ${isDark ? 'rgba(0, 113, 227, 0.15)' : 'rgba(0, 113, 227, 0.1)'}`,
                   fontSize: '0.72rem',
                 }}
               />
@@ -791,16 +785,15 @@ export default function TalkToMyAI({ variant = 'full' }) {
             variant="contained"
             endIcon={<AutoAwesomeIcon />}
             sx={{
-              background: '#e8c547',
-              color: '#131512',
+              background: '#0071e3',
+              color: '#ffffff',
               textTransform: 'none',
-              fontFamily: 'var(--font-sans), "Helvetica Neue", Arial, sans-serif',
               fontWeight: 600,
               px: 4,
               py: 1.2,
-              borderRadius: '4px',
+              borderRadius: '10px',
               '&:hover': {
-                background: '#ebcb56',
+                background: '#2997ff',
               },
             }}
           >
@@ -824,9 +817,9 @@ export default function TalkToMyAI({ variant = 'full' }) {
           borderRadius: '8px',
           backgroundImage: 'none',
           background: isDark
-            ? 'rgba(201, 165, 43, 0.04)'
-            : 'rgba(201, 165, 43, 0.02)',
-          border: `1px solid ${isDark ? 'rgba(201, 165, 43, 0.12)' : 'rgba(201, 165, 43, 0.08)'}`,
+            ? 'rgba(0, 113, 227, 0.04)'
+            : 'rgba(0, 113, 227, 0.02)',
+          border: `1px solid ${isDark ? 'rgba(0, 113, 227, 0.12)' : 'rgba(0, 113, 227, 0.08)'}`,
           overflow: 'hidden',
         }}
       >
@@ -841,12 +834,11 @@ export default function TalkToMyAI({ variant = 'full' }) {
               color: theme.palette.text.secondary,
               textTransform: 'none',
               fontSize: '0.875rem',
-              fontFamily: 'var(--font-sans), "Helvetica Neue", Arial, sans-serif',
               fontWeight: 500,
               '&.Mui-selected': { color: theme.palette.text.primary },
             },
             '& .MuiTabs-indicator': {
-              backgroundColor: isDark ? '#e8c547' : '#c9a52b',
+              backgroundColor: '#0071e3',
             },
           }}
         >
@@ -854,7 +846,7 @@ export default function TalkToMyAI({ variant = 'full' }) {
           <Tab label="Chat" icon={<SmartToyIcon sx={{ fontSize: 16 }} />} iconPosition="start" />
         </Tabs>
 
-        <Divider sx={{ borderColor: isDark ? 'rgba(201, 165, 43, 0.08)' : 'rgba(201, 165, 43, 0.06)' }} />
+        <Divider sx={{ borderColor: isDark ? 'rgba(0, 113, 227, 0.08)' : 'rgba(0, 113, 227, 0.06)' }} />
 
         {activeTab === 0 && <QuickLaunchTab isDark={isDark} theme={theme} />}
         {activeTab === 1 && <ChatTab isDark={isDark} theme={theme} />}
@@ -868,7 +860,6 @@ export default function TalkToMyAI({ variant = 'full' }) {
           fontSize: '0.72rem',
           mt: 2,
           opacity: 0.5,
-          fontFamily: 'var(--font-mono), monospace',
         }}
       >
         RAG-powered &middot; Voyage AI + Atlas Vector Search + Claude &middot; No data stored

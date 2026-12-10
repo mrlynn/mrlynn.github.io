@@ -31,7 +31,6 @@ export default function ProjectCard({ project }) {
         position: 'absolute',
         top: 10,
         right: 10,
-        fontFamily: 'var(--font-mono), monospace',
         fontSize: '0.65rem',
         backgroundColor: 'rgba(0,0,0,0.72)',
         color: '#fff',
@@ -49,7 +48,6 @@ export default function ProjectCard({ project }) {
         direction="row"
         spacing={2}
         sx={{
-          fontFamily: 'var(--font-mono), monospace',
           fontSize: '0.7rem',
           color: 'text.secondary',
         }}

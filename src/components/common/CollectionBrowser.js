@@ -106,7 +106,6 @@ export default function CollectionBrowser({
                     onClick={() => toggleTag(tag.key)}
                     variant={selected ? 'filled' : 'outlined'}
                     sx={{
-                      fontFamily: 'var(--font-mono), monospace',
                       fontSize: '0.7rem',
                       cursor: 'pointer',
                       backgroundColor: selected ? theme.palette.primary.main : 'transparent',
@@ -133,7 +132,6 @@ export default function CollectionBrowser({
                   onClick={clearAll}
                   icon={<CloseIcon sx={{ fontSize: '0.9rem' }} />}
                   sx={{
-                    fontFamily: 'var(--font-mono), monospace',
                     fontSize: '0.7rem',
                     cursor: 'pointer',
                     backgroundColor: 'transparent',
@@ -146,10 +144,7 @@ export default function CollectionBrowser({
 
           <Typography
             sx={{
-              fontFamily: 'var(--font-mono), monospace',
               fontSize: '0.72rem',
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase',
               color: 'text.secondary',
             }}
           >

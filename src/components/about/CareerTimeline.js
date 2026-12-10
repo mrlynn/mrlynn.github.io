@@ -68,10 +68,7 @@ export default function CareerTimeline() {
             >
               <Typography
                 sx={{
-                  fontFamily: 'var(--font-mono), monospace',
                   fontSize: '0.72rem',
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
                   color: theme.palette.text.secondary,
                   pt: { md: 0.5 },
                 }}
@@ -94,10 +91,7 @@ export default function CareerTimeline() {
                   )}
                   <Typography
                     sx={{
-                      fontFamily: 'var(--font-mono), monospace',
                       fontSize: '0.72rem',
-                      letterSpacing: '0.12em',
-                      textTransform: 'uppercase',
                       color: theme.palette.primary.main,
                     }}
                   >
@@ -108,7 +102,6 @@ export default function CareerTimeline() {
                 <Typography
                   component="h3"
                   sx={{
-                    fontFamily: 'var(--font-sans), "Helvetica Neue", Arial, sans-serif',
                     fontWeight: 600,
                     fontSize: { xs: '1.25rem', md: '1.4rem' },
                     lineHeight: 1.25,

@@ -423,6 +423,29 @@ export function ThemeProvider({ children }) {
           },
         },
       },
+      MuiTab: {
+        styleOverrides: {
+          root: { textTransform: 'none', fontWeight: 500, letterSpacing: '-0.01em', fontSize: '1rem' },
+        },
+      },
+      MuiToggleButton: {
+        styleOverrides: {
+          root: {
+            textTransform: 'none',
+            fontWeight: 500,
+            letterSpacing: '-0.01em',
+            paddingLeft: 16,
+            paddingRight: 16,
+          },
+        },
+      },
+      MuiToggleButtonGroup: {
+        styleOverrides: {
+          root: { borderRadius: 980 },
+          firstButton: { borderTopLeftRadius: 980, borderBottomLeftRadius: 980 },
+          lastButton: { borderTopRightRadius: 980, borderBottomRightRadius: 980 },
+        },
+      },
       MuiButton: {
         styleOverrides: {
           root: {
