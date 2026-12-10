@@ -150,7 +150,7 @@ export default function AboutPage() {
                   }}
                 >
                   <Image
-                    src="/images/headshot.jpg"
+                    src="/images/profile.jpg"
                     alt="Michael Lynn"
                     fill
                     sizes="(max-width: 900px) 280px, 400px"
