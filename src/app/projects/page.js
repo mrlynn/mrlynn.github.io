@@ -3,20 +3,35 @@ import JsonLd from '../../components/JsonLd';
 import { breadcrumbNode, graph, itemListNode } from '../../lib/structuredData';
 import { SITE_URL } from '../../lib/siteUrl';
 import { getAllPosts } from '../../lib/blog';
-import CollectionBrowser from '../../components/common/CollectionBrowser';
-import PageHeader from '../../components/PageHeader';
-import { collectFilterTags, toCardPost } from '../../lib/collection';
+import { toShowcaseItem } from '../../lib/showcase';
+import { COLLECTIONS } from '../../lib/curation';
+import WorkClient from '../../components/projects/WorkClient';
 
 export const metadata = pageMetadata({
-  title: 'Projects | Michael Lynn',
+  title: 'Work | Michael Lynn',
   description:
-    'Software development projects and experiments by Michael Lynn',
+    'Mac and iPhone apps, AI systems, developer tools and wellbeing apps built by Michael Lynn, grouped by what they are.',
   path: '/projects',
 });
 
+/**
+ * The Work page. Projects are grouped by the `collection` in their frontmatter;
+ * featured projects lead their group in featuredOrder, the rest follow newest
+ * first. Anything with `placement: "archive"` goes in the folded list at the end.
+ */
 export default async function ProjectsPage() {
-  const projects = (await getAllPosts('project')).map(toCardPost);
-  const filterTags = collectFilterTags(projects);
+  const items = (await getAllPosts('project')).map(toShowcaseItem);
+
+  const rank = (i) => (i.placement === 'featured' ? i.featuredOrder || 50 : 100);
+  const collections = COLLECTIONS.map(({ key, label }) => ({
+    key,
+    label,
+    items: items
+      .filter((i) => i.placement !== 'archive' && i.collection === key)
+      .sort((a, b) => rank(a) - rank(b)),
+  })).filter((c) => c.items.length > 0);
+
+  const archive = items.filter((i) => i.placement === 'archive');
 
   return (
     <>
@@ -25,24 +40,13 @@ export default async function ProjectsPage() {
           itemListNode({
             id: `${SITE_URL}/projects#projects`,
             name: 'Projects by Michael Lynn',
-            description:
-              'Software development projects and experiments by Michael Lynn',
-            urls: projects.map((project) => `/projects/${project.slug}`),
+            description: 'Software projects by Michael Lynn, grouped by what they are.',
+            urls: items.map((project) => `/projects/${project.slug}`),
           }),
-          breadcrumbNode([{ name: 'Projects', path: '/projects' }])
+          breadcrumbNode([{ name: 'Work', path: '/projects' }])
         )}
       />
-      <PageHeader
-        title="Projects"
-        subtitle="A showcase of my work in software development, from experimental prototypes to production applications."
-      />
-      <CollectionBrowser
-        posts={projects}
-        filterTags={filterTags}
-        kind="project"
-        searchLabel="Search projects by name, description, or stack"
-        emptyMessage="No projects match that. Try a different search or clear the filters."
-      />
+      <WorkClient collections={collections} archive={archive} />
     </>
   );
 }
