@@ -1,4 +1,4 @@
-import { Familjen_Grotesk, Fragment_Mono } from 'next/font/google';
+import { Inter, Fragment_Mono } from 'next/font/google';
 import { ThemeProvider } from '../theme/ThemeContext';
 import Layout from '../components/Layout';
 import ErrorBoundary from '../components/ErrorBoundary';
@@ -8,15 +8,15 @@ import { Analytics } from '@vercel/analytics/next';
 import { GA_TRACKING_ID } from '../lib/analytics';
 import { SITE_URL } from '../lib/siteUrl';
 
-// One grotesk for headings and body. Familjen has enough character at display
-// sizes that the site doesn't need a second, decorative face.
-const familjenGrotesk = Familjen_Grotesk({
+// Inter is the fallback face. The theme's font stack puts the system font
+// first, so Apple devices render SF Pro and everything else renders Inter.
+const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-sans',
 });
 
-// Mono for labels, metadata, and code. Fragment Mono ships a single weight.
+// Mono for code. Fragment Mono ships a single weight.
 const fragmentMono = Fragment_Mono({
   subsets: ['latin'],
   weight: '400',
@@ -84,7 +84,7 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${familjenGrotesk.variable} ${fragmentMono.variable}`}
+      className={`${inter.variable} ${fragmentMono.variable}`}
     >
       <head>
         {/*

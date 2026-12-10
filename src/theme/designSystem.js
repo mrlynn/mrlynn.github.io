@@ -1,131 +1,125 @@
 /**
  * Design System
- * Near-black "night" canvas with a single sodium-yellow accent, and a matching
- * light mode on a cool off-white. One grotesk (Familjen Grotesk) for headings
- * and body, one mono (Fragment Mono) for labels and code. No gradients or glows.
+ * Quiet and nearly monochrome so project imagery supplies the colour: white and
+ * #f5f5f7 in light mode, black and #161617 in dark, #1d1d1f ink, one blue for
+ * links and the single main action. System font stack (SF Pro on Apple
+ * devices) with Inter as the fallback. No gradients or glows.
  */
 
 export const colors = {
-  // Primary — sodium yellow. 500 is the fill colour; on the light canvas it is
-  // far too pale for text, so text uses 800 there (see accentText below).
+  // Primary — one blue, used for links and the single filled action per view.
+  // 500 is the button fill; text uses accentText (below) so it reads in both modes.
   primary: {
-    50: '#fdf8e4',
-    100: '#faefc2',
-    200: '#f4e08e',
-    300: '#eed267',
-    400: '#ebcb56',
-    500: '#e8c547', // Main primary
-    600: '#c9a52b',
-    700: '#9c7e12',
-    800: '#7d6200',
-    900: '#5c4800',
+    50: '#e8f2fd',
+    100: '#cfe4fb',
+    200: '#9ecaf7',
+    300: '#62aaf5',
+    400: '#2997ff',
+    500: '#0071e3', // Main primary (button fill)
+    600: '#0077ed',
+    700: '#0066cc',
+    800: '#0066cc',
+    900: '#004f9e',
   },
 
-  // Secondary — olive-tinted stone, for quiet support tones
+  // Secondary — neutral grey, for quiet support tones
   secondary: {
-    50: '#f5f5f0',
-    100: '#e8e7df',
-    200: '#d3d1c6',
-    300: '#b8b6aa',
-    400: '#9d9b8f',
-    500: '#85837a',
-    600: '#6b6a62',
-    700: '#52514b',
-    800: '#3a3a35',
-    900: '#262723',
+    50: '#f5f5f7',
+    100: '#e8e8ed',
+    200: '#d2d2d7',
+    300: '#b0b0b5',
+    400: '#86868b',
+    500: '#6e6e73',
+    600: '#515154',
+    700: '#424245',
+    800: '#333336',
+    900: '#1d1d1f',
   },
 
-  // Accent — the same yellow; kept as its own key because components read it
+  // Accent — the same blue; kept as its own key because components read it
   accent: {
-    light: '#f4e08e',
-    main: '#e8c547',
-    dark: '#9c7e12',
-    mongodb: '#e8c547', // legacy key retained; now the signature yellow
-    neon: '#eed267',
-    glow: 'rgba(232, 197, 71, 0.4)',
+    light: '#62aaf5',
+    main: '#0071e3',
+    dark: '#0066cc',
+    mongodb: '#0071e3', // legacy key retained
+    neon: '#2997ff',
+    glow: 'rgba(0, 113, 227, 0.3)',
   },
 
-  // Neutral grays — tinted slightly toward olive to sit with the night canvas
+  // Neutral greys — true neutrals, so project imagery supplies the colour
   gray: {
-    50: '#f5f5f0',
-    100: '#efeee8',
-    200: '#e1e0d8',
-    300: '#c9c7bd',
-    400: '#a9a79d',
-    500: '#85837a',
-    600: '#65645c',
-    700: '#4a4b44',
-    800: '#2d2f2a',
-    900: '#1c1e1a',
-    950: '#131512',
+    50: '#f5f5f7',
+    100: '#e8e8ed',
+    200: '#d2d2d7',
+    300: '#b0b0b5',
+    400: '#86868b',
+    500: '#6e6e73',
+    600: '#515154',
+    700: '#424245',
+    800: '#333336',
+    900: '#232325',
+    950: '#1d1d1f',
   },
 
-  // Dark mode — near-black night canvas
+  // Dark mode — true black canvas with near-black bands
   dark: {
     bg: {
-      primary: '#131512',
-      secondary: '#181a17',
-      tertiary: '#1e201c',   // card backgrounds
-      paper: '#181a17',
-      elevated: '#232520',
+      primary: '#000000',
+      secondary: '#161617',
+      tertiary: '#1c1c1e',   // card backgrounds
+      paper: '#161617',
+      elevated: '#242426',
     },
     surface: {
-      primary: 'rgba(232, 197, 71, 0.05)',
-      secondary: 'rgba(232, 197, 71, 0.08)',
-      tertiary: 'rgba(232, 197, 71, 0.12)',
+      primary: 'rgba(255, 255, 255, 0.04)',
+      secondary: 'rgba(255, 255, 255, 0.07)',
+      tertiary: 'rgba(255, 255, 255, 0.1)',
     },
     border: {
-      subtle: 'rgba(232, 230, 220, 0.09)',
-      default: 'rgba(232, 230, 220, 0.16)',
-      strong: 'rgba(232, 197, 71, 0.4)',
-      glow: 'rgba(232, 197, 71, 0.4)',
+      subtle: 'rgba(255, 255, 255, 0.1)',
+      default: 'rgba(255, 255, 255, 0.16)',
+      strong: 'rgba(41, 151, 255, 0.5)',
+      glow: 'rgba(41, 151, 255, 0.5)',
     },
   },
 
-  // Light mode — cool off-white with night ink
+  // Light mode — white canvas with #f5f5f7 bands and tiles
   light: {
     bg: {
-      primary: '#efeee8',
-      secondary: '#e7e6df',
-      tertiary: '#dfded6',
-      paper: '#f7f6f1',
-      elevated: '#fbfbf8',
+      primary: '#ffffff',
+      secondary: '#f5f5f7',
+      tertiary: '#f5f5f7',
+      paper: '#f5f5f7',
+      elevated: '#ffffff',
     },
     surface: {
-      primary: 'rgba(125, 98, 0, 0.04)',
-      secondary: 'rgba(125, 98, 0, 0.07)',
-      tertiary: 'rgba(125, 98, 0, 0.11)',
+      primary: 'rgba(0, 0, 0, 0.03)',
+      secondary: 'rgba(0, 0, 0, 0.05)',
+      tertiary: 'rgba(0, 0, 0, 0.08)',
     },
     border: {
-      subtle: 'rgba(19, 21, 18, 0.12)',
-      default: 'rgba(19, 21, 18, 0.2)',
-      strong: 'rgba(125, 98, 0, 0.35)',
+      subtle: 'rgba(0, 0, 0, 0.1)',
+      default: 'rgba(0, 0, 0, 0.16)',
+      strong: 'rgba(0, 102, 204, 0.4)',
     },
   },
 
   // Status colors
   status: {
-    success: '#4f9d69',
-    warning: '#c9a52b',
-    error: '#c2461f',
-    info: '#4a6d8c',
+    success: '#248a3d',
+    warning: '#b25000',
+    error: '#d70015',
+    info: '#0066cc',
   },
 };
 
-// Professional Spacing System (8px base)
 /**
- * Accent for TEXT and icons, by theme.
- *
- * The sodium yellow (#e8c547, primary.500) measures about 10.9:1 on the night
- * canvas, so dark mode reads it directly. On the light canvas it is ~1.5:1 and
- * unreadable, so light mode uses primary.800 (#7d6200, ~5.0:1 on #efeee8).
- *
- * Use this anywhere the accent is being read, not just seen. Fills and borders
- * can keep using colors.primary[500] in both modes.
+ * Accent for TEXT and icons, by theme. #0066cc is ~5.6:1 on white and
+ * #2997ff ~7:1 on black, so both pass AA for body text.
  */
 export const accentText = {
-  light: '#7d6200',
-  dark: '#e8c547',
+  light: '#0066cc',
+  dark: '#2997ff',
 };
 
 export const spacing = {
@@ -143,9 +137,10 @@ export const spacing = {
 // Typography Scale
 export const typography = {
   fontFamily: {
-    primary: 'var(--font-sans), "Helvetica Neue", Arial, sans-serif',
-    display: 'var(--font-sans), "Helvetica Neue", Arial, sans-serif',
-    mono: 'var(--font-mono), ui-monospace, Menlo, "Courier New", monospace',
+    // System stack first, so Apple devices get SF Pro; Inter everywhere else.
+    primary: '-apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-sans), "Helvetica Neue", Arial, sans-serif',
+    display: '-apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-sans), "Helvetica Neue", Arial, sans-serif',
+    mono: 'ui-monospace, "SF Mono", var(--font-mono), Menlo, "Courier New", monospace',
   },
   fontSize: {
     xs: '0.75rem',     // 12px
@@ -177,28 +172,28 @@ export const typography = {
   },
 };
 
-// Border Radius System — tight corners
+// Border Radius System — soft, generous corners; tiles use 3xl
 export const borderRadius = {
   none: '0',
-  sm: '2px',
-  md: '4px',
-  lg: '6px',
-  xl: '8px',
-  '2xl': '10px',
-  '3xl': '12px',
-  full: '9999px',
+  sm: '6px',
+  md: '10px',
+  lg: '14px',
+  xl: '18px',
+  '2xl': '22px',
+  '3xl': '28px',
+  full: '980px',
 };
 
 // Shadow System — understated; no coloured glows
 export const shadows = {
   light: {
-    xs: '0 1px 2px 0 rgba(19, 21, 18, 0.04)',
-    sm: '0 1px 3px 0 rgba(19, 21, 18, 0.06), 0 1px 2px 0 rgba(19, 21, 18, 0.04)',
-    md: '0 4px 12px -2px rgba(19, 21, 18, 0.08), 0 2px 6px -2px rgba(19, 21, 18, 0.05)',
-    lg: '0 12px 28px -6px rgba(19, 21, 18, 0.10), 0 6px 12px -6px rgba(19, 21, 18, 0.06)',
-    xl: '0 24px 48px -12px rgba(19, 21, 18, 0.14), 0 12px 20px -10px rgba(19, 21, 18, 0.08)',
-    '2xl': '0 40px 72px -20px rgba(19, 21, 18, 0.18)',
-    inner: 'inset 0 2px 4px 0 rgba(19, 21, 18, 0.05)',
+    xs: '0 1px 2px 0 rgba(0, 0, 0, 0.04)',
+    sm: '0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 1px 2px 0 rgba(0, 0, 0, 0.04)',
+    md: '0 4px 12px -2px rgba(0, 0, 0, 0.08), 0 2px 6px -2px rgba(0, 0, 0, 0.05)',
+    lg: '0 12px 28px -6px rgba(0, 0, 0, 0.10), 0 6px 12px -6px rgba(0, 0, 0, 0.06)',
+    xl: '0 24px 48px -12px rgba(0, 0, 0, 0.14), 0 12px 20px -10px rgba(0, 0, 0, 0.08)',
+    '2xl': '0 40px 72px -20px rgba(0, 0, 0, 0.18)',
+    inner: 'inset 0 2px 4px 0 rgba(0, 0, 0, 0.05)',
   },
   dark: {
     xs: '0 1px 2px 0 rgba(0, 0, 0, 0.4)',
@@ -223,22 +218,22 @@ export const shadows = {
 // components read them as `background` values; each now resolves to a solid
 // colour (or `none`), which also works under background-clip: text.
 export const gradients = {
-  primary: '#e8c547',
-  secondary: '#85837a',
-  accent: '#e8c547',
-  neon: '#e8c547',
+  primary: '#0071e3',
+  secondary: '#6e6e73',
+  accent: '#0071e3',
+  neon: '#2997ff',
   hero: {
-    light: '#efeee8',
-    dark: '#131512',
+    light: '#ffffff',
+    dark: '#000000',
   },
   mesh: {
     light: 'none',
     dark: 'none',
   },
   text: {
-    primary: '#e8c547',
-    hero: '#e8c547',
-    accent: '#e8c547',
+    primary: '#1d1d1f',
+    hero: '#1d1d1f',
+    accent: '#0066cc',
   },
   card: {
     dark: 'none',
@@ -248,9 +243,9 @@ export const gradients = {
 
 // Transitions
 export const transitions = {
-  fast: '150ms cubic-bezier(0.4, 0, 0.2, 1)',
-  base: '250ms cubic-bezier(0.4, 0, 0.2, 1)',
-  slow: '350ms cubic-bezier(0.4, 0, 0.2, 1)',
+  fast: '150ms cubic-bezier(0.25, 0.1, 0.25, 1)',
+  base: '250ms cubic-bezier(0.25, 0.1, 0.25, 1)',
+  slow: '400ms cubic-bezier(0.2, 0.7, 0.2, 1)',
   bounce: '500ms cubic-bezier(0.68, -0.55, 0.265, 1.55)',
 };
 

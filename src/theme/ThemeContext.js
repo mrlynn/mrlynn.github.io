@@ -73,11 +73,9 @@ export function ThemeProvider({ children }) {
     palette: {
       mode: isDarkMode ? 'dark' : 'light',
       primary: {
-        // Mode-aware: the sodium yellow (primary.500) is unreadable as text on
-        // the light canvas, so light mode uses the dark ochre step. See
-        // accentText in designSystem.js. Contained primary buttons override
-        // this and always fill with the yellow (see MuiButton below).
-        main: isDarkMode ? colors.primary[500] : colors.primary[800],
+        // Mode-aware link blue (see accentText in designSystem.js). Contained
+        // primary buttons fill with primary.500 in both modes (see MuiButton).
+        main: isDarkMode ? accentText.dark : accentText.light,
         light: colors.primary[400],
         dark: colors.primary[700],
       },
@@ -92,8 +90,7 @@ export function ThemeProvider({ children }) {
         dark: colors.accent.dark,
         neon: colors.accent.neon,
         // Readable accent for text and icons. Reach for this instead of the
-        // literal isDark ? '#e8c547' : '#7d6200' pairs that were copied into a dozen
-        // components, half of which were below AA in light mode.
+        // literal per-mode hex pairs copied into components.
         text: isDarkMode ? accentText.dark : accentText.light,
       },
       background: {
@@ -121,44 +118,46 @@ export function ThemeProvider({ children }) {
         glow: isDarkMode ? colors.dark.border.glow : colors.light.border.strong,
       },
       text: {
-        primary: isDarkMode ? '#e8e6dc' : colors.gray[950],
-        secondary: isDarkMode ? colors.gray[400] : colors.gray[600],
+        primary: isDarkMode ? '#f5f5f7' : colors.gray[950],
+        secondary: isDarkMode ? '#a1a1a6' : colors.gray[500],
         disabled: isDarkMode ? colors.gray[600] : colors.gray[400],
       },
       divider: isDarkMode ? colors.dark.border.subtle : colors.light.border.subtle,
     },
     typography: {
       fontFamily: typography.fontFamily.primary,
+      // Four working sizes: headline, section title, body, caption.
       h1: {
         fontFamily: typography.fontFamily.display,
-        fontSize: typography.fontSize['5xl'],
+        fontSize: 'clamp(2.75rem, 6vw, 5rem)',
         fontWeight: typography.fontWeight.semibold,
-        lineHeight: typography.lineHeight.tight,
+        lineHeight: 1.05,
         marginBottom: '1.5rem',
-        letterSpacing: '-0.02em',
+        letterSpacing: '-0.035em',
       },
       h2: {
         fontFamily: typography.fontFamily.display,
-        fontSize: typography.fontSize['4xl'],
+        fontSize: 'clamp(2rem, 4vw, 3rem)',
         fontWeight: typography.fontWeight.semibold,
-        lineHeight: typography.lineHeight.snug,
+        lineHeight: 1.08,
         marginBottom: '1.25rem',
-        letterSpacing: '-0.015em',
+        letterSpacing: '-0.03em',
       },
       h3: {
         fontFamily: typography.fontFamily.display,
-        fontSize: typography.fontSize['3xl'],
+        fontSize: 'clamp(1.5rem, 2.6vw, 1.75rem)',
         fontWeight: typography.fontWeight.semibold,
-        lineHeight: typography.lineHeight.snug,
+        lineHeight: 1.14,
         marginBottom: '1rem',
-        letterSpacing: '-0.01em',
+        letterSpacing: '-0.02em',
       },
       h4: {
         fontFamily: typography.fontFamily.display,
-        fontSize: typography.fontSize['2xl'],
-        fontWeight: typography.fontWeight.medium,
-        lineHeight: typography.lineHeight.normal,
+        fontSize: '1.375rem',
+        fontWeight: typography.fontWeight.semibold,
+        lineHeight: 1.25,
         marginBottom: '0.75rem',
+        letterSpacing: '-0.015em',
       },
       h5: {
         fontSize: typography.fontSize.xl,
@@ -173,8 +172,9 @@ export function ThemeProvider({ children }) {
         marginBottom: '0.5rem',
       },
       body1: {
-        fontSize: typography.fontSize.base,
-        lineHeight: typography.lineHeight.relaxed,
+        fontSize: '1.0625rem',
+        lineHeight: 1.55,
+        letterSpacing: '-0.011em',
         marginBottom: '1rem',
       },
       body2: {
@@ -187,12 +187,14 @@ export function ThemeProvider({ children }) {
         lineHeight: typography.lineHeight.normal,
         letterSpacing: '0.02em',
       },
+      // Sentence-case label, not tracked capitals.
       overline: {
-        fontFamily: typography.fontFamily.mono,
-        fontSize: typography.fontSize.xs,
-        fontWeight: typography.fontWeight.medium,
-        letterSpacing: '0.15em',
-        textTransform: 'uppercase',
+        fontFamily: typography.fontFamily.primary,
+        fontSize: typography.fontSize.sm,
+        fontWeight: typography.fontWeight.semibold,
+        letterSpacing: '-0.005em',
+        textTransform: 'none',
+        lineHeight: 1.4,
       },
     },
     shape: {
@@ -278,13 +280,13 @@ export function ThemeProvider({ children }) {
         styleOverrides: {
           ':root': {
             '--color-calendar-graph-day-bg': isDarkMode ? colors.dark.bg.secondary : colors.light.bg.secondary,
-            '--color-calendar-graph-day-L1-bg': isDarkMode ? '#5c4800' : '#faefc2',
-            '--color-calendar-graph-day-L2-bg': isDarkMode ? '#7d6200' : '#f4e08e',
-            '--color-calendar-graph-day-L3-bg': isDarkMode ? '#c9a52b' : '#eed267',
-            '--color-calendar-graph-day-L4-bg': isDarkMode ? '#e8c547' : '#c9a52b',
+            '--color-calendar-graph-day-L1-bg': isDarkMode ? '#0b3a6b' : '#cfe4fb',
+            '--color-calendar-graph-day-L2-bg': isDarkMode ? '#0058b0' : '#9ecaf7',
+            '--color-calendar-graph-day-L3-bg': isDarkMode ? '#0077ed' : '#2997ff',
+            '--color-calendar-graph-day-L4-bg': isDarkMode ? '#2997ff' : '#0066cc',
             // Accent glow custom property
             '--glow-color': colors.accent.main,
-            '--glow-color-rgb': '232, 197, 71',
+            '--glow-color-rgb': '0, 113, 227',
           },
           '*': {
             boxSizing: 'border-box',
@@ -296,7 +298,8 @@ export function ThemeProvider({ children }) {
           },
           body: {
             backgroundColor: isDarkMode ? colors.dark.bg.primary : colors.light.bg.primary,
-            color: isDarkMode ? '#e8e6dc' : colors.gray[950],
+            color: isDarkMode ? '#f5f5f7' : colors.gray[950],
+            letterSpacing: '-0.011em',
             transition: `background-color ${transitions.base}, color ${transitions.base}`,
             scrollbarWidth: 'thin',
             scrollbarColor: isDarkMode
@@ -316,17 +319,16 @@ export function ThemeProvider({ children }) {
               borderRadius: borderRadius.full,
               border: `2px solid ${isDarkMode ? colors.dark.bg.primary : colors.gray[100]}`,
               '&:hover': {
-                backgroundColor: isDarkMode ? colors.primary[700] : colors.primary[600],
+                backgroundColor: isDarkMode ? colors.gray[600] : colors.gray[500],
               },
             },
           },
           'a': {
-            color: isDarkMode ? colors.primary[500] : colors.primary[800],
+            color: isDarkMode ? accentText.dark : accentText.light,
             textDecoration: 'none',
             transition: `color ${transitions.fast}`,
             '&:hover': {
-              color: isDarkMode ? colors.primary[300] : colors.primary[900],
-              textDecoration: 'none',
+              textDecoration: 'underline',
             },
           },
           'img': {
@@ -335,8 +337,8 @@ export function ThemeProvider({ children }) {
           },
           '::selection': {
             backgroundColor: isDarkMode
-              ? 'rgba(232, 197, 71, 0.3)'
-              : 'rgba(201, 165, 43, 0.25)',
+              ? 'rgba(41, 151, 255, 0.35)'
+              : 'rgba(0, 113, 227, 0.2)',
             color: isDarkMode ? '#ffffff' : colors.gray[900],
           },
           'code': {
@@ -345,10 +347,10 @@ export function ThemeProvider({ children }) {
             padding: '0.15em 0.4em',
             borderRadius: borderRadius.sm,
             backgroundColor: isDarkMode
-              ? 'rgba(201, 165, 43, 0.1)'
-              : 'rgba(201, 165, 43, 0.08)',
-            color: isDarkMode ? colors.primary[300] : colors.primary[800],
-            border: `1px solid ${isDarkMode ? 'rgba(201, 165, 43, 0.15)' : 'rgba(201, 165, 43, 0.12)'}`,
+              ? 'rgba(255, 255, 255, 0.08)'
+              : 'rgba(0, 0, 0, 0.05)',
+            color: 'inherit',
+            border: 'none',
           },
           'pre': {
             fontFamily: typography.fontFamily.mono,
@@ -357,7 +359,7 @@ export function ThemeProvider({ children }) {
             borderRadius: borderRadius.lg,
             overflow: 'auto',
             backgroundColor: isDarkMode
-              ? 'rgba(19, 21, 18, 0.8)'
+              ? colors.dark.bg.secondary
               : colors.gray[50],
             border: `1px solid ${isDarkMode ? colors.dark.border.subtle : colors.light.border.subtle}`,
             '& code': {
@@ -390,15 +392,11 @@ export function ThemeProvider({ children }) {
         styleOverrides: {
           root: {
             backgroundColor: isDarkMode ? colors.dark.bg.paper : colors.light.bg.paper,
-            backgroundImage: isDarkMode ? gradients.card.dark : 'none',
-            borderRadius: borderRadius.lg,
-            border: `1px solid ${isDarkMode ? colors.dark.border.subtle : colors.light.border.subtle}`,
+            backgroundImage: 'none',
+            borderRadius: borderRadius.xl,
+            border: 'none',
+            boxShadow: 'none',
             transition: `all ${transitions.base}`,
-            '&:hover': {
-              borderColor: isDarkMode ? colors.dark.border.default : colors.light.border.default,
-              backgroundImage: isDarkMode ? gradients.card.hover : 'none',
-              boxShadow: isDarkMode ? shadows.glow.subtle : shadows.light.md,
-            },
           },
         },
       },
@@ -406,14 +404,12 @@ export function ThemeProvider({ children }) {
         styleOverrides: {
           root: {
             backgroundColor: isDarkMode
-              ? 'rgba(19, 21, 18, 0.85)'
-              : 'rgba(239, 238, 232, 0.9)',
+              ? 'rgba(22, 22, 23, 0.8)'
+              : 'rgba(255, 255, 255, 0.8)',
             backgroundImage: 'none',
             backdropFilter: 'blur(20px) saturate(180%)',
             borderBottom: `1px solid ${isDarkMode ? colors.dark.border.subtle : colors.light.border.subtle}`,
-            boxShadow: isDarkMode
-              ? '0 1px 0 0 rgba(201, 165, 43, 0.05)'
-              : shadows.light.xs,
+            boxShadow: 'none',
             transition: `all ${transitions.base}`,
           },
         },
@@ -431,39 +427,34 @@ export function ThemeProvider({ children }) {
         styleOverrides: {
           root: {
             textTransform: 'none',
-            borderRadius: borderRadius.md,
+            // Pill-shaped, like the rest of the system's controls.
+            borderRadius: borderRadius.full,
             fontWeight: typography.fontWeight.medium,
-            transition: `all ${transitions.fast}`,
-            '&:hover': {
-              transform: 'translateY(-1px)',
-            },
+            letterSpacing: '-0.01em',
+            transition: `background-color ${transitions.fast}, color ${transitions.fast}, border-color ${transitions.fast}`,
           },
           contained: {
             boxShadow: 'none',
             '&:hover': {
-              boxShadow: isDarkMode ? shadows.glow.primary : shadows.light.md,
+              boxShadow: 'none',
             },
           },
-          // The yellow fill in both modes, with night ink on top (~10:1). The
-          // palette's light-mode primary is the dark ochre used for text, which
-          // would otherwise make light-mode buttons brown.
+          // Blue fill with white text in both modes (~4.7:1).
           containedPrimary: {
             background: colors.primary[500],
-            color: colors.gray[950],
+            color: '#ffffff',
             '&:hover': {
-              background: colors.primary[400],
-              color: colors.gray[950],
+              background: colors.primary[600],
+              color: '#ffffff',
             },
           },
           outlined: {
-            borderWidth: '1.5px',
+            borderWidth: '1px',
             borderColor: isDarkMode ? colors.dark.border.default : colors.light.border.default,
             '&:hover': {
-              borderWidth: '1.5px',
-              borderColor: colors.primary[500],
-              backgroundColor: isDarkMode
-                ? 'rgba(201, 165, 43, 0.08)'
-                : 'rgba(201, 165, 43, 0.04)',
+              borderWidth: '1px',
+              borderColor: isDarkMode ? accentText.dark : accentText.light,
+              backgroundColor: 'transparent',
             },
           },
         },
@@ -472,19 +463,18 @@ export function ThemeProvider({ children }) {
         styleOverrides: {
           root: {
             backgroundColor: isDarkMode
-              ? 'rgba(201, 165, 43, 0.1)'
-              : 'rgba(201, 165, 43, 0.08)',
-            color: isDarkMode ? colors.primary[300] : colors.primary[800],
-            borderRadius: borderRadius.md,
+              ? 'rgba(255, 255, 255, 0.08)'
+              : 'rgba(0, 0, 0, 0.05)',
+            color: isDarkMode ? '#f5f5f7' : colors.gray[950],
+            borderRadius: borderRadius.full,
             fontWeight: typography.fontWeight.medium,
             fontSize: typography.fontSize.xs,
-            border: `1px solid ${isDarkMode ? 'rgba(201, 165, 43, 0.2)' : 'rgba(201, 165, 43, 0.15)'}`,
-            transition: `all ${transitions.fast}`,
+            border: 'none',
+            transition: `background-color ${transitions.fast}`,
             '&:hover': {
               backgroundColor: isDarkMode
-                ? 'rgba(201, 165, 43, 0.18)'
-                : 'rgba(201, 165, 43, 0.12)',
-              boxShadow: isDarkMode ? shadows.glow.subtle : 'none',
+                ? 'rgba(255, 255, 255, 0.14)'
+                : 'rgba(0, 0, 0, 0.09)',
             },
           },
         },
@@ -496,10 +486,8 @@ export function ThemeProvider({ children }) {
             transition: `all ${transitions.fast}`,
             '&:hover': {
               backgroundColor: isDarkMode
-                ? 'rgba(201, 165, 43, 0.1)'
-                : 'rgba(201, 165, 43, 0.06)',
-              color: colors.primary[isDarkMode ? 500 : 800],
-              transform: 'scale(1.05)',
+                ? 'rgba(255, 255, 255, 0.08)'
+                : 'rgba(0, 0, 0, 0.05)',
             },
           },
         },
@@ -507,11 +495,8 @@ export function ThemeProvider({ children }) {
       MuiLink: {
         styleOverrides: {
           root: {
-            color: isDarkMode ? colors.primary[500] : colors.primary[800],
-            transition: `all ${transitions.fast}`,
-            '&:hover': {
-              color: isDarkMode ? colors.primary[300] : colors.primary[900],
-            },
+            color: isDarkMode ? accentText.dark : accentText.light,
+            transition: `color ${transitions.fast}`,
           },
         },
       },
@@ -539,13 +524,13 @@ export function ThemeProvider({ children }) {
               },
               '&:hover': {
                 '& .MuiOutlinedInput-notchedOutline': {
-                  borderColor: isDarkMode ? colors.primary[600] : colors.primary[700],
+                  borderColor: isDarkMode ? colors.gray[500] : colors.gray[400],
                 },
               },
               '&.Mui-focused': {
                 '& .MuiOutlinedInput-notchedOutline': {
                   borderColor: colors.primary[500],
-                  boxShadow: isDarkMode ? shadows.glow.subtle : 'none',
+                  boxShadow: 'none',
                 },
               },
             },

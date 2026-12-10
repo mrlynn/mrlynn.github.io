@@ -13,11 +13,11 @@ export default function Footer() {
   const linkSx = {
     display: 'inline-block',
     py: 0.4,
-    fontSize: '0.9375rem',
+    fontSize: '0.8125rem',
     color: theme.palette.text.secondary,
     textDecoration: 'none',
-    transition: 'color 0.2s',
-    '&:hover': { color: theme.palette.primary.main },
+    transition: 'color 0.15s',
+    '&:hover': { color: theme.palette.text.primary, textDecoration: 'underline' },
   };
 
   return (
@@ -31,7 +31,7 @@ export default function Footer() {
         background: theme.palette.background.paper,
       }}
     >
-      <Container maxWidth="lg" sx={{ py: { xs: 7, md: 9 } }}>
+      <Container maxWidth="lg" sx={{ py: { xs: 5, md: 6 } }}>
         <Box
           sx={{
             display: 'grid',
@@ -47,21 +47,20 @@ export default function Footer() {
             <Typography
               component="p"
               sx={{
-                fontFamily: 'var(--font-sans), "Helvetica Neue", Arial, sans-serif',
-                fontSize: '1.25rem',
+                fontSize: '0.9375rem',
                 fontWeight: 600,
                 letterSpacing: '-0.01em',
-                mb: 1,
+                mb: 0.75,
               }}
             >
               Michael Lynn
             </Typography>
             <Typography
               sx={{
-                fontSize: '0.9375rem',
+                fontSize: '0.8125rem',
                 color: theme.palette.text.secondary,
                 maxWidth: 280,
-                lineHeight: 1.6,
+                lineHeight: 1.5,
               }}
             >
               Engineer at SpaceXAI. I build with AI and modern data
@@ -73,7 +72,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                sx={{ color: theme.palette.text.secondary, '&:hover': { color: theme.palette.primary.main } }}
+                sx={{ color: theme.palette.text.secondary, '&:hover': { color: theme.palette.text.primary } }}
               >
                 <GitHubIcon sx={{ fontSize: 22 }} />
               </MuiLink>
@@ -82,7 +81,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                sx={{ color: theme.palette.text.secondary, '&:hover': { color: theme.palette.primary.main } }}
+                sx={{ color: theme.palette.text.secondary, '&:hover': { color: theme.palette.text.primary } }}
               >
                 <LinkedInIcon sx={{ fontSize: 22 }} />
               </MuiLink>
@@ -97,12 +96,10 @@ export default function Footer() {
               <Typography
                 component="p"
                 sx={{
-                  fontFamily: 'var(--font-mono), monospace',
-                  fontSize: '0.7rem',
-                  letterSpacing: '0.16em',
-                  textTransform: 'uppercase',
-                  color: theme.palette.primary.main,
-                  mb: 1.75,
+                  fontSize: '0.8125rem',
+                  fontWeight: 600,
+                  color: theme.palette.text.primary,
+                  mb: 1,
                 }}
               >
                 {column.title}
@@ -137,7 +134,7 @@ export default function Footer() {
 
         <Box
           sx={{
-            mt: { xs: 6, md: 8 },
+            mt: { xs: 4, md: 5 },
             pt: 3,
             borderTop: `1px solid ${theme.palette.border.subtle}`,
             display: 'flex',
@@ -149,20 +146,18 @@ export default function Footer() {
         >
           <Typography
             sx={{
-              fontFamily: 'var(--font-mono), monospace',
-              fontSize: '0.72rem',
-              letterSpacing: '0.08em',
+              fontSize: '0.75rem',
               color: theme.palette.text.secondary,
+              mb: 0,
             }}
           >
             © {YEAR} Michael Lynn
           </Typography>
           <Typography
             sx={{
-              fontFamily: 'var(--font-mono), monospace',
-              fontSize: '0.72rem',
-              letterSpacing: '0.08em',
+              fontSize: '0.75rem',
               color: theme.palette.text.secondary,
+              mb: 0,
             }}
           >
             Built with Next.js · Deployed on Vercel
