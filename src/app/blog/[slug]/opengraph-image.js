@@ -48,11 +48,11 @@ function titleSizeFor(title) {
 
 export default async function PostOpengraphImage(props) {
   const params = await props.params;
-  const [post, groteskRegular, groteskSemiBold, mono] = await Promise.all([
+  const [post, interRegular, interSemiBold, interMedium] = await Promise.all([
     getPostBySlug(params.slug),
-    loadFont('FamiljenGrotesk-Regular.ttf'),
-    loadFont('FamiljenGrotesk-SemiBold.ttf'),
-    loadFont('FragmentMono-Regular.ttf'),
+    loadFont('Inter-Regular.otf'),
+    loadFont('InterDisplay-SemiBold.otf'),
+    loadFont('Inter-Medium.otf'),
   ]);
 
   const title = post?.title || 'Writing';
@@ -81,9 +81,9 @@ export default async function PostOpengraphImage(props) {
         <div
           style={{
             display: 'flex',
-            fontFamily: 'Fragment Mono',
-            fontSize: 22,
-            letterSpacing: 2,
+            fontFamily: 'Inter',
+            fontWeight: 500,
+            fontSize: 24,
             color: ACCENT,
           }}
         >
@@ -94,9 +94,9 @@ export default async function PostOpengraphImage(props) {
           <div
             style={{
               display: 'flex',
-              fontFamily: 'Familjen Grotesk',
+              fontFamily: 'Inter',
               fontWeight: 600,
-              letterSpacing: -2,
+              letterSpacing: -1.5,
               fontSize: titleSizeFor(title),
               lineHeight: 1.08,
               color: INK,
@@ -109,7 +109,7 @@ export default async function PostOpengraphImage(props) {
               style={{
                 display: 'flex',
                 marginTop: 28,
-                fontFamily: 'Familjen Grotesk',
+                fontFamily: 'Inter',
                 fontSize: 28,
                 color: MUTED,
               }}
@@ -125,7 +125,7 @@ export default async function PostOpengraphImage(props) {
             style={{
               display: 'flex',
               justifyContent: 'space-between',
-              fontFamily: 'Familjen Grotesk',
+              fontFamily: 'Inter',
               fontSize: 26,
               color: MUTED,
             }}
@@ -139,9 +139,9 @@ export default async function PostOpengraphImage(props) {
     {
       ...size,
       fonts: [
-        { name: 'Familjen Grotesk', data: groteskRegular, weight: 400, style: 'normal' },
-        { name: 'Familjen Grotesk', data: groteskSemiBold, weight: 600, style: 'normal' },
-        { name: 'Fragment Mono', data: mono, weight: 400, style: 'normal' },
+        { name: 'Inter', data: interRegular, weight: 400, style: 'normal' },
+        { name: 'Inter', data: interMedium, weight: 500, style: 'normal' },
+        { name: 'Inter', data: interSemiBold, weight: 600, style: 'normal' },
       ],
     }
   );
