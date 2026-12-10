@@ -43,7 +43,7 @@ export default function Layout({ children }) {
           id="main-content"
           tabIndex={-1}
           sx={{
-            pt: { xs: 8, md: 9 },
+            pt: { xs: 7, md: 6.5 }, // matches the 56/52px nav bar
             flex: 1,
             display: 'flex',
             flexDirection: 'column',
