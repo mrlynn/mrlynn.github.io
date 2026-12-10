@@ -45,7 +45,7 @@ export function personNode() {
     url: `${SITE_URL}/`,
     image: {
       '@type': 'ImageObject',
-      url: `${SITE_URL}/images/headshot.jpg`,
+      url: `${SITE_URL}/images/profile.jpg`,
       caption: personalInfo.name,
     },
     description: personalInfo.bio,

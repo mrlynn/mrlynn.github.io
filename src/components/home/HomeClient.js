@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { Box, Container, Typography, Button, useTheme } from '@mui/material';
 import Link from 'next/link';
+import Image from 'next/image';
 import { MotionBox, revealOnce } from '../common/motion';
 
 /**
@@ -239,30 +240,61 @@ export default function HomeClient({ featured = [], groups = [], essays = [], ta
     <Box sx={{ backgroundColor: theme.palette.background.default }}>
       {/* Introduction */}
       <Container maxWidth="lg" component="section" aria-labelledby="intro" sx={{ pt: { xs: 9, md: 18 }, pb: { xs: 8, md: 12 } }}>
-        <Typography variant="h1" id="intro" sx={{ maxWidth: '12.5em', textWrap: 'balance', mb: 3.5 }}>
-          I build AI products, and the tools that help people use them.
-        </Typography>
-        <Typography
+        <Box
           sx={{
-            fontSize: { xs: '1.1875rem', md: '1.4375rem' },
-            lineHeight: 1.4,
-            letterSpacing: '-0.015em',
-            color: theme.palette.text.secondary,
-            maxWidth: '34em',
-            mb: 4.5,
+            display: 'grid',
+            gridTemplateColumns: { xs: 'minmax(0,1fr)', md: 'minmax(0,1fr) 340px' },
+            gap: { xs: 4, md: 8 },
+            alignItems: 'center',
           }}
         >
-          <Box component="span" sx={{ color: theme.palette.text.primary, fontWeight: 500 }}>
-            Engineer at SpaceXAI.
-          </Box>{' '}
-          Before that, fifteen years of talks, workshops and open-source projects helping developers adopt modern
-          data platforms and AI. Lately, mostly Mac apps and small AI systems I wanted to exist.
-        </Typography>
-        <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px 28px' }}>
-          <Button component={Link} href="#work" variant="contained" disableElevation sx={{ px: 2.75, py: 1.25, fontSize: '1.0625rem' }}>
-            See the work
-          </Button>
-          <MoreLink href="/blog">Read the writing</MoreLink>
+          <Box>
+            <Typography variant="h1" id="intro" sx={{ maxWidth: '12.5em', textWrap: 'balance', mb: 3.5 }}>
+              I build AI products, and the tools that help people use them.
+            </Typography>
+            <Typography
+              sx={{
+                fontSize: { xs: '1.1875rem', md: '1.4375rem' },
+                lineHeight: 1.4,
+                letterSpacing: '-0.015em',
+                color: theme.palette.text.secondary,
+                maxWidth: '34em',
+                mb: 4.5,
+              }}
+            >
+              <Box component="span" sx={{ color: theme.palette.text.primary, fontWeight: 500 }}>
+                Engineer at SpaceXAI.
+              </Box>{' '}
+              Before that, fifteen years of talks, workshops and open-source projects helping developers adopt modern
+              data platforms and AI. Lately, mostly Mac apps and small AI systems I wanted to exist.
+            </Typography>
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px 28px' }}>
+              <Button component={Link} href="#work" variant="contained" disableElevation sx={{ px: 2.75, py: 1.25, fontSize: '1.0625rem' }}>
+                See the work
+              </Button>
+              <MoreLink href="/blog">Read the writing</MoreLink>
+            </Box>
+          </Box>
+          <Box
+            sx={{
+              order: { xs: -1, md: 0 },
+              position: 'relative',
+              width: { xs: 96, md: '100%' },
+              aspectRatio: { xs: '1 / 1', md: '4 / 5' },
+              borderRadius: { xs: '50%', md: '18px' },
+              overflow: 'hidden',
+              backgroundColor: theme.palette.background.paper,
+            }}
+          >
+            <Image
+              src="/images/profile.jpg"
+              alt="Michael Lynn"
+              fill
+              priority
+              sizes="(max-width: 900px) 96px, 340px"
+              style={{ objectFit: 'cover', objectPosition: 'center 35%' }}
+            />
+          </Box>
         </Box>
       </Container>
 
