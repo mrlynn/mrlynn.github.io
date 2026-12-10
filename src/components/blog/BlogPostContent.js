@@ -2,7 +2,7 @@
 
 import { Box } from '@mui/material';
 import { MDXRemote } from 'next-mdx-remote';
-import Image from 'next/image';
+import ZoomableImage from './ZoomableImage';
 import BlogEngagementTracker from './BlogEngagementTracker';
 import BlogCTA from '../mdx/includes/BlogCTA';
 import BlogPdfDownload from '../mdx/includes/BlogPdfDownload';
@@ -22,17 +22,7 @@ export default function BlogPostContent({ post, slug }) {
           ...mdxComponents,
           BlogCTA: (props) => <BlogCTA {...props} slug={slug} />,
           BlogPdfDownload: (props) => <BlogPdfDownload {...props} slug={slug} />,
-          img: ({ src, alt }) => (
-            <Box sx={{ my: 4, position: 'relative', height: '400px', width: '100%' }}>
-              <Image
-                src={src}
-                alt={alt || ''}
-                fill
-                style={{ objectFit: 'contain' }}
-                priority
-              />
-            </Box>
-          ),
+          img: ({ src, alt }) => <ZoomableImage src={src} alt={alt} />,
         }}
       />
     </Box>
