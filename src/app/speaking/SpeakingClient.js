@@ -76,10 +76,11 @@ export default function SpeakingClient({ initialEngagements }) {
 
   return (
     <Container maxWidth="lg">
-      <Box sx={{ pt: 8, pb: 6 }}>
+      <Box sx={{ pb: 6 }}>
       <PageHeader
-        title="Speaking Engagements"
-        subtitle="Some of the conferences, meetups, and workshops I've spoken at or will be speaking at."
+        nested
+        title="Speaking"
+        subtitle="Conferences, meetups, and workshops I've spoken at, plus the ones coming up."
       />
         <Stack 
           direction="row" 

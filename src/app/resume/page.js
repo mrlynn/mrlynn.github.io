@@ -174,7 +174,6 @@ export default function Resume() {
     variant: 'h5',
     gutterBottom: true,
     sx: {
-      fontFamily: 'var(--font-sans), "Helvetica Neue", Arial, sans-serif',
       fontWeight: 600,
       letterSpacing: '-0.01em',
       fontSize: { xs: '1.35rem', sm: '1.5rem' },
@@ -186,10 +185,7 @@ export default function Resume() {
   // Dates, locations and skill groups use the same mono label the blog post
   // byline and footer column titles use, so the resume reads as part of the site.
   const metaLabelSx = {
-    fontFamily: 'var(--font-mono), monospace',
     fontSize: '0.72rem',
-    letterSpacing: '0.08em',
-    textTransform: 'uppercase',
     color: theme.palette.accent.text,
   };
 
@@ -290,7 +286,6 @@ export default function Resume() {
             component="h2"
             gutterBottom
             sx={{
-              fontFamily: 'var(--font-sans), "Helvetica Neue", Arial, sans-serif',
               fontWeight: 600,
               color: theme.palette.text.primary,
             }}
@@ -350,7 +345,6 @@ export default function Resume() {
                     sx={{
                       fontSize: { xs: '0.7rem', sm: '0.75rem' },
                       height: { xs: 24, sm: 26 },
-                      fontFamily: 'var(--font-mono), monospace',
                       backgroundColor: 'transparent',
                       borderColor: theme.palette.border.default,
                       color: theme.palette.text.secondary,
@@ -513,7 +507,6 @@ export default function Resume() {
                             fontSize: '0.68rem',
                             height: 22,
                             m: 0.25,
-                            fontFamily: 'var(--font-mono), monospace',
                             backgroundColor: 'transparent',
                             borderColor: theme.palette.border.default,
                             color: theme.palette.text.secondary,

@@ -15,8 +15,8 @@ import { SOCIAL_LINKS } from '../lib/navigation';
  * src/theme/designSystem.js.
  */
 const CALENDAR_THEME = {
-  light: ['#e1e0d8', '#faefc2', '#eed267', '#c9a52b', '#7d6200'],
-  dark: ['#1e201c', '#5c4800', '#7d6200', '#c9a52b', '#e8c547'],
+  light: ['#e8e8ed', '#cfe4fb', '#62aaf5', '#0071e3', '#0066cc'],
+  dark: ['#1c1c1e', '#004f9e', '#0066cc', '#0071e3', '#2997ff'],
 };
 
 export default function GitHubActivity({ eyebrow = 'Open source' }) {
@@ -42,7 +42,7 @@ export default function GitHubActivity({ eyebrow = 'Open source' }) {
             p: 3,
             bgcolor: 'background.paper',
             border: `1px solid ${theme.palette.border.subtle}`,
-            borderRadius: '6px',
+            borderRadius: '14px',
             overflowX: 'auto',
           }}
         >
@@ -69,7 +69,7 @@ export default function GitHubActivity({ eyebrow = 'Open source' }) {
           sx={{
             borderColor: theme.palette.border.default,
             color: theme.palette.text.primary,
-            borderRadius: '4px',
+            borderRadius: '10px',
             '&:hover': {
               borderColor: theme.palette.primary.main,
               backgroundColor: 'transparent',

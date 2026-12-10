@@ -31,11 +31,11 @@ const fontDir = path.join(process.cwd(), 'src/app/_og-fonts');
 const loadFont = (file) => readFile(path.join(fontDir, file));
 
 // Same palette as app/opengraph-image.js.
-const CANVAS = '#131512';
-const INK = '#e8e6dc';
+const CANVAS = '#000000';
+const INK = '#f5f5f7';
 const MUTED = '#a9a79d';
-const ACCENT = '#e8c547';
-const RULE = '#2d2f2a';
+const ACCENT = '#2997ff';
+const RULE = '#333336';
 
 /** Four steps, because blog titles range from 11 to 84 characters. */
 function titleSizeFor(title) {
@@ -84,7 +84,6 @@ export default async function PostOpengraphImage(props) {
             fontFamily: 'Fragment Mono',
             fontSize: 22,
             letterSpacing: 2,
-            textTransform: 'uppercase',
             color: ACCENT,
           }}
         >
