@@ -35,10 +35,20 @@ export function BlogLayout({
   demoUrl,
   githubUrl,
   slug,
+  // Project pages pass the platform label ("Mac app") to show in place of the
+  // date line, and get a "Visit <host>" button instead of "Live demo".
+  platform,
   enableAskArticle = false,
   askSuggestedQuestions,
 }) {
   const theme = useTheme();
+
+  let demoHost = null;
+  try {
+    demoHost = demoUrl ? new URL(demoUrl).host.replace(/^www\./, '') : null;
+  } catch {
+    demoHost = null;
+  }
 
   const formattedDate = date
     ? new Date(date).toLocaleDateString('en-US', {
@@ -61,18 +71,18 @@ export function BlogLayout({
               mb: 2,
             }}
           >
-            {[formattedDate, author].filter(Boolean).join(' · ')}
+            {platform || [formattedDate, author].filter(Boolean).join(' · ')}
           </Typography>
 
           <Typography
             variant="h1"
             component="h1"
             sx={{
-              fontFamily: 'var(--font-sans), "Helvetica Neue", Arial, sans-serif',
               fontWeight: 600,
-              fontSize: { xs: '2.1rem', sm: '2.6rem', md: '3.25rem' },
-              lineHeight: 1.12,
-              letterSpacing: '-0.02em',
+              fontSize: { xs: '2.25rem', sm: '2.75rem', md: '3.5rem' },
+              lineHeight: 1.07,
+              letterSpacing: '-0.03em',
+              textWrap: 'balance',
               color: theme.palette.text.primary,
               mb: description ? 2.5 : 0,
             }}
@@ -98,12 +108,10 @@ export function BlogLayout({
           <Box
             sx={{
               mt: 4,
-              pt: 3,
-              borderTop: `1px solid ${theme.palette.border.subtle}`,
               display: 'flex',
               flexWrap: 'wrap',
               alignItems: 'center',
-              gap: 1.5,
+              gap: '12px 24px',
             }}
           >
             {demoUrl && (
@@ -111,13 +119,12 @@ export function BlogLayout({
                 href={demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                startIcon={<LaunchIcon />}
+                endIcon={<LaunchIcon sx={{ fontSize: '1rem !important' }} />}
                 variant="contained"
                 disableElevation
-                size="small"
-                sx={{ borderRadius: '4px', fontWeight: 600 }}
+                sx={{ px: 2.5, py: 1, fontSize: '1rem' }}
               >
-                Live demo
+                {demoHost ? `Visit ${demoHost}` : 'Live demo'}
               </Button>
             )}
             {githubUrl && (
@@ -126,14 +133,11 @@ export function BlogLayout({
                 target="_blank"
                 rel="noopener noreferrer"
                 startIcon={<GitHubIcon />}
-                variant="outlined"
-                size="small"
                 sx={{
-                  borderRadius: '4px',
-                  fontWeight: 600,
-                  borderColor: theme.palette.border.default,
-                  color: theme.palette.text.primary,
-                  '&:hover': { borderColor: theme.palette.primary.main, backgroundColor: 'transparent' },
+                  px: 1,
+                  fontSize: '1rem',
+                  color: theme.palette.primary.main,
+                  '&:hover': { backgroundColor: 'transparent', textDecoration: 'underline' },
                 }}
               >
                 View source
@@ -154,9 +158,9 @@ export function BlogLayout({
                 mt: { xs: 4, md: 5 },
                 position: 'relative',
                 aspectRatio: '16 / 9',
-                borderRadius: '6px',
+                borderRadius: '18px',
                 overflow: 'hidden',
-                border: `1px solid ${theme.palette.border.subtle}`,
+                boxShadow: `0 0 0 1px ${theme.palette.border.subtle}`,
                 backgroundColor: theme.palette.background.paper,
               }}
             >

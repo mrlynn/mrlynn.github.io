@@ -124,7 +124,8 @@ export default async function Project(props) {
         image={project.image}
         date={project.date}
         author={project.author}
-        demoUrl={project.demoUrl}
+        demoUrl={project.private ? null : project.demoUrl}
+        platform={project.platform}
         githubUrl={project.githubUrl}
       >
         <BlogPostContent post={project} slug={params.slug} />
