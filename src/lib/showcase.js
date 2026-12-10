@@ -1,5 +1,4 @@
-// Data for the homepage showcase: the Spotlight reel, the skyline and the
-// filterable mosaic. Server-only (it reads public/ to find loops and icons).
+// Data for the homepage and project listings. Server-only (it reads public/ to find loops and icons).
 
 import fs from 'fs';
 import path from 'path';
@@ -68,7 +67,11 @@ export function toShowcaseItem(post) {
   // Projects with a short film or an app icon keep them by convention at
   // public/images/projects/<slug>/{brag-loop.mp4, brag-poster.jpg, icon.png}.
   const dir = `images/projects/${post.slug}`;
-  const { name, tagline } = splitTitle(post.title);
+  const split = splitTitle(post.title);
+  // `name` in frontmatter wins where the title is an essay headline
+  // ("Your Client Can Tell") rather than the product's name.
+  const name = post.name || split.name;
+  const tagline = post.name ? '' : split.tagline;
 
   return {
     slug: post.slug,
@@ -83,6 +86,13 @@ export function toShowcaseItem(post) {
     image: post.image || null,
     color: post.color || null,
     featured: Boolean(post.featured),
+    // Curation (see src/lib/curation.js): where the project sits on the site.
+    placement: isProject ? post.placement || 'archive' : null,
+    featuredOrder: Number(post.featuredOrder) || null,
+    collection: post.collection || null,
+    platform: post.platform || '',
+    summary: post.summary || '',
+    tone: post.tone === 'dark' ? 'dark' : 'light',
     tags: (post.tags || []).slice(0, 4),
     themes,
     demoUrl: post.private ? null : post.demoUrl || null,
@@ -92,13 +102,3 @@ export function toShowcaseItem(post) {
   };
 }
 
-/**
- * The reel: every project marked `featured: true`, newest first, topped up
- * with the most recent other projects so it always has five slides.
- */
-export function pickSpotlight(items, count = 5) {
-  const projects = items.filter((i) => i.type === 'project');
-  const featured = projects.filter((p) => p.featured);
-  const rest = projects.filter((p) => !p.featured);
-  return [...featured, ...rest].slice(0, count);
-}

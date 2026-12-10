@@ -1,519 +1,367 @@
 'use client';
 
-import { Box, Container, Typography, Button, Grid, Stack, useTheme, IconButton, Divider } from '@mui/material';
-import {
-  GitHub as GitHubIcon,
-  LinkedIn as LinkedInIcon,
-  ArrowForward as ArrowForwardIcon,
-  AutoAwesome as AutoAwesomeIcon,
-  PlaceOutlined as PlaceIcon,
-} from '@mui/icons-material';
-import Image from 'next/image';
+import { useEffect, useRef } from 'react';
+import { Box, Container, Typography, Button, useTheme } from '@mui/material';
 import Link from 'next/link';
-import Spotlight from './Spotlight';
-import WorkShowcase from './WorkShowcase';
-import Eyebrow from '../common/Eyebrow';
-import SectionHeading from '../common/SectionHeading';
-import { SECTION_RHYTHM } from '../common/Section';
-import { MotionBox, fadeUp, EASE } from '../common/motion';
-import { SOCIAL_LINKS } from '../../lib/navigation';
+import { MotionBox, revealOnce } from '../common/motion';
 
-const focusAreas = [
-  {
-    no: '01',
-    title: 'Developer Advocacy',
-    body: 'Meeting developers where they are — talks, workshops, and writing that turn dense platform concepts into things people can actually build with.',
-  },
-  {
-    no: '02',
-    title: 'Data & AI Platforms',
-    body: 'Fifteen years helping teams adopt modern databases and, more recently, AI-native tooling — retrieval, vector search, and agents grounded in real data.',
-  },
-  {
-    no: '03',
-    title: 'Advising & Speaking',
-    body: 'Working with founders and engineering teams as an advisor, and taking the stage at conferences to share what is working and what is still hard.',
-  },
-];
+/**
+ * The home page, in six parts: a short introduction, six featured projects as
+ * large tiles, a compact list of more work by collection, recent writing,
+ * recent talks, and a way to get in touch.
+ *
+ * What appears where is decided by project frontmatter (src/lib/curation.js),
+ * not by this file.
+ */
 
-// The project count is real (it's read from content/blog at build time); it
-// used to be a hardcoded "11+" that had fallen well behind.
-const buildStats = (projectCount) => [
-  { number: '15+', label: 'Years in tech' },
-  { number: '200+', label: 'Talks given' },
-  { number: '50K+', label: 'Developers reached' },
-  { number: String(projectCount), label: 'Projects shipped' },
-];
+const SECTION_PY = { xs: 9, md: 15 };
 
-function formatTalkDate(value) {
+function formatMonth(value) {
   if (!value) return '';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+}
+
+function hostOf(url) {
   try {
-    return new Date(value).toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
+    return new URL(url).host.replace(/^www\./, '');
   } catch {
-    return '';
+    return null;
   }
 }
 
-const reveal = {
-  initial: 'hidden',
-  whileInView: 'show',
-  viewport: { once: true, margin: '-60px' },
-  variants: fadeUp,
-};
-
-export default function HomeClient({ spotlight = [], showcase = [], themes = [], projectCount = 0, talks = [] }) {
+/** A text link that ends in a chevron: the site's secondary action. */
+function MoreLink({ href, children, external = false, color, sx }) {
   const theme = useTheme();
-  const hairline = theme.palette.border.subtle;
-  const stats = buildStats(projectCount);
+  const linkProps = external
+    ? { component: 'a', href, target: '_blank', rel: 'noopener noreferrer' }
+    : { component: Link, href };
+  return (
+    <Box
+      {...linkProps}
+      sx={{
+        color: color || theme.palette.primary.main,
+        fontSize: '1.0625rem',
+        whiteSpace: 'nowrap',
+        '&::after': { content: '"\\00a0\\203A"', fontSize: '1.15em', lineHeight: 0 },
+        '&:hover': { textDecoration: 'underline', color: color || theme.palette.primary.main },
+        ...sx,
+      }}
+    >
+      {children}
+    </Box>
+  );
+}
+
+/**
+ * Footage plays muted, only while the tile is on screen, and not at all for
+ * visitors who ask for reduced motion: they get the poster frame.
+ */
+function TileMedia({ item }) {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return undefined;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduce.matches) return undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      },
+      { threshold: 0.35 }
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  const mediaSx = {
+    display: 'block',
+    width: '100%',
+    height: '100%',
+    objectFit: 'cover',
+    objectPosition: 'top center',
+  };
+
+  if (item.loop) {
+    return (
+      <Box
+        component="video"
+        ref={videoRef}
+        src={item.loop}
+        poster={item.poster || item.image || undefined}
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-label={`${item.name} in use`}
+        sx={mediaSx}
+      />
+    );
+  }
+  if (item.image) {
+    return <Box component="img" src={item.image} alt={`${item.name} screenshot`} loading="lazy" sx={mediaSx} />;
+  }
+  return null;
+}
+
+function FeatureTile({ item, wide, index }) {
+  const theme = useTheme();
+  const dark = item.tone === 'dark';
+  const live = item.demoUrl && /^https?:/.test(item.demoUrl) ? item.demoUrl : null;
+  const ink = dark ? '#f5f5f7' : theme.palette.text.primary;
+  const soft = dark ? '#a1a1a6' : theme.palette.text.secondary;
+  const link = dark ? '#2997ff' : theme.palette.primary.main;
+
+  return (
+    <MotionBox
+      {...revealOnce}
+      custom={index % 2}
+      component="article"
+      sx={{
+        gridColumn: wide ? '1 / -1' : 'auto',
+        display: 'grid',
+        gridTemplateColumns: wide ? { xs: 'minmax(0,1fr)', md: 'minmax(0,5fr) minmax(0,7fr)' } : 'minmax(0,1fr)',
+        gridTemplateRows: wide ? 'auto' : 'auto 1fr',
+        alignItems: wide ? 'center' : 'stretch',
+        borderRadius: '28px',
+        overflow: 'hidden',
+        background: dark ? '#101012' : theme.palette.background.card,
+        color: ink,
+        minHeight: wide ? { md: 440 } : 0,
+      }}
+    >
+      <Box sx={{ p: { xs: 3.5, md: 5.5 } }}>
+        <Typography sx={{ fontSize: '0.9375rem', fontWeight: 500, color: soft, mb: 0.75 }}>
+          {item.platform}
+        </Typography>
+        <Typography component="h3" sx={{ fontSize: { xs: '1.75rem', md: '2.5rem' }, fontWeight: 600, letterSpacing: '-0.03em', lineHeight: 1.08, mb: 1.5, color: ink }}>
+          {item.name}
+        </Typography>
+        <Typography sx={{ fontSize: '1.0625rem', lineHeight: 1.5, color: soft, maxWidth: '28em', mb: 2.5 }}>
+          {item.summary || item.description}
+        </Typography>
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: '8px 24px' }}>
+          <MoreLink href={item.href} color={link}>Read the story</MoreLink>
+          {live && (
+            <MoreLink href={live} external color={link}>
+              {hostOf(live)}
+            </MoreLink>
+          )}
+        </Box>
+      </Box>
+      <Box
+        sx={
+          wide
+            ? { p: { xs: '0 28px', md: '40px 40px 40px 0' }, alignSelf: 'center' }
+            : { px: { xs: 2.5, md: 4 }, alignSelf: 'end' }
+        }
+      >
+        <Box
+          sx={{
+            aspectRatio: wide ? '16 / 9' : '16 / 10',
+            borderRadius: wide ? { xs: '14px 14px 0 0', md: '14px' } : '14px 14px 0 0',
+            overflow: 'hidden',
+            background: dark ? '#000' : theme.palette.background.default,
+            boxShadow: `0 0 0 1px ${dark ? 'rgba(255,255,255,0.06)' : theme.palette.border.subtle}`,
+          }}
+        >
+          <TileMedia item={item} />
+        </Box>
+      </Box>
+    </MotionBox>
+  );
+}
+
+function RowList({ rows }) {
+  const theme = useTheme();
+  return (
+    <Box component="ul" sx={{ listStyle: 'none', p: 0, m: 0, borderTop: `1px solid ${theme.palette.border.subtle}` }}>
+      {rows.map((row) => (
+        <Box
+          component="li"
+          key={row.key}
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: 'minmax(0,1fr)', sm: 'minmax(0,1fr) auto' },
+            gap: { xs: 0.25, sm: 2 },
+            alignItems: 'baseline',
+            py: 2.25,
+            borderBottom: `1px solid ${theme.palette.border.subtle}`,
+          }}
+        >
+          <Box
+            component={Link}
+            href={row.href}
+            sx={{
+              color: theme.palette.text.primary,
+              fontWeight: 500,
+              fontSize: '1.125rem',
+              letterSpacing: '-0.015em',
+              '&:hover': { color: theme.palette.text.primary, textDecoration: 'underline' },
+            }}
+          >
+            {row.title}
+          </Box>
+          <Typography component="span" sx={{ fontSize: '0.875rem', color: theme.palette.text.secondary, whiteSpace: 'nowrap' }}>
+            {row.meta}
+          </Typography>
+        </Box>
+      ))}
+    </Box>
+  );
+}
+
+function SectionTitle({ title, sub, id }) {
+  const theme = useTheme();
+  return (
+    <Box sx={{ mb: { xs: 4, md: 5.5 } }}>
+      <Typography variant="h2" id={id} sx={{ mb: 1.5 }}>
+        {title}
+      </Typography>
+      {sub && (
+        <Typography sx={{ fontSize: { xs: '1.0625rem', md: '1.1875rem' }, color: theme.palette.text.secondary, maxWidth: '36em', m: 0 }}>
+          {sub}
+        </Typography>
+      )}
+    </Box>
+  );
+}
+
+export default function HomeClient({ featured = [], groups = [], essays = [], talks = [] }) {
+  const theme = useTheme();
+  const band = theme.palette.background.paper;
+  const last = featured.length - 1;
 
   return (
     <Box sx={{ backgroundColor: theme.palette.background.default }}>
-      {/* ---------- HERO ---------- */}
-      <Box
-        component="section"
-        sx={{
-          position: 'relative',
-          overflow: 'hidden',
-          pt: { xs: 8, md: 16 },
-          pb: { xs: 8, md: 12 },
-          background: theme.palette.background.mesh,
-        }}
-      >
+      {/* Introduction */}
+      <Container maxWidth="lg" component="section" aria-labelledby="intro" sx={{ pt: { xs: 9, md: 18 }, pb: { xs: 8, md: 12 } }}>
+        <Typography variant="h1" id="intro" sx={{ maxWidth: '12.5em', textWrap: 'balance', mb: 3.5 }}>
+          I build AI products, and the tools that help people use them.
+        </Typography>
+        <Typography
+          sx={{
+            fontSize: { xs: '1.1875rem', md: '1.4375rem' },
+            lineHeight: 1.4,
+            letterSpacing: '-0.015em',
+            color: theme.palette.text.secondary,
+            maxWidth: '34em',
+            mb: 4.5,
+          }}
+        >
+          <Box component="span" sx={{ color: theme.palette.text.primary, fontWeight: 500 }}>
+            Engineer at SpaceXAI.
+          </Box>{' '}
+          Before that, fifteen years of talks, workshops and open-source projects helping developers adopt modern
+          data platforms and AI. Lately, mostly Mac apps and small AI systems I wanted to exist.
+        </Typography>
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px 28px' }}>
+          <Button component={Link} href="#work" variant="contained" disableElevation sx={{ px: 2.75, py: 1.25, fontSize: '1.0625rem' }}>
+            See the work
+          </Button>
+          <MoreLink href="/blog">Read the writing</MoreLink>
+        </Box>
+      </Container>
+
+      {/* Selected work */}
+      <Container maxWidth="lg" component="section" id="work" aria-labelledby="work-title" sx={{ pb: SECTION_PY, scrollMarginTop: '72px' }}>
+        <SectionTitle id="work-title" title="Selected work" sub="Six projects that are live today. Each one has a story and something you can try." />
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0,1fr)', md: 'repeat(2, minmax(0,1fr))' }, gap: 2.5 }}>
+          {featured.map((item, i) => (
+            <FeatureTile key={item.slug} item={item} index={i} wide={i === 0 || (i === last && featured.length % 2 === 0)} />
+          ))}
+        </Box>
+      </Container>
+
+      {/* More work */}
+      <Box component="section" aria-labelledby="more-title" sx={{ background: band, py: SECTION_PY }}>
         <Container maxWidth="lg">
-          <Grid container spacing={{ xs: 5, md: 8 }} alignItems="center">
-            <Grid item xs={12} md={7}>
-              <MotionBox initial="hidden" animate="show" variants={fadeUp} custom={0}>
-                <Eyebrow>Engineer at SpaceXAI · Developer Advocate · Advisor</Eyebrow>
-              </MotionBox>
-
-              {/* One h1 carrying both the name and what I do, so the accessible
-                  name reads "Michael Lynn. I help people build with data & AI."
-                  rather than the run-together "MichaelLynn". */}
-              <Typography variant="h1" sx={{ m: 0 }}>
-                <MotionBox
-                  component="span"
-                  initial="hidden"
-                  animate="show"
-                  variants={fadeUp}
-                  custom={1}
-                  sx={{
-                    display: 'block',
-                    fontFamily: 'var(--font-sans), "Helvetica Neue", Arial, sans-serif',
-                    fontWeight: 600,
-                    fontSize: { xs: '3.25rem', sm: '4.25rem', md: '5.5rem' },
-                    lineHeight: 0.98,
-                    letterSpacing: '-0.03em',
-                    color: theme.palette.text.primary,
-                    mt: 3,
-                  }}
-                >
-                  <Box component="span" sx={{ display: 'block' }}>Michael</Box>{' '}
-                  <Box component="span" sx={{ display: 'block' }}>Lynn</Box>
-                </MotionBox>{' '}
-                <MotionBox
-                  component="span"
-                  initial="hidden"
-                  animate="show"
-                  variants={fadeUp}
-                  custom={2}
-                  sx={{
-                    display: 'block',
-                    fontFamily: 'var(--font-sans), "Helvetica Neue", Arial, sans-serif',
-                    fontStyle: 'italic',
-                    fontWeight: 400,
-                    fontSize: { xs: '1.4rem', md: '1.7rem' },
-                    lineHeight: 1.3,
-                    letterSpacing: 'normal',
-                    color: theme.palette.primary.main,
-                    mt: 3,
-                    mb: 3,
-                  }}
-                >
-                  I help people build with data &amp; AI.
-                </MotionBox>
-              </Typography>
-
-              <MotionBox initial="hidden" animate="show" variants={fadeUp} custom={3}>
+          <SectionTitle id="more-title" title="More work" sub="Grouped by what it is, newest first." />
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: { xs: 'minmax(0,1fr)', sm: 'repeat(2, minmax(0,1fr))', md: `repeat(${Math.max(groups.length, 1)}, minmax(0,1fr))` },
+              gap: { xs: 4.5, md: 4 },
+            }}
+          >
+            {groups.map((group) => (
+              <Box key={group.key}>
                 <Typography
-                  sx={{
-                    fontSize: { xs: '1.05rem', md: '1.2rem' },
-                    lineHeight: 1.75,
-                    color: theme.palette.text.secondary,
-                    maxWidth: 540,
-                    mb: 4,
-                  }}
+                  component="h3"
+                  sx={{ fontSize: '0.9375rem', fontWeight: 600, pb: 1.5, mb: 2, borderBottom: `1px solid ${theme.palette.border.default}` }}
                 >
-                  I&apos;m an engineer at SpaceXAI, working on GTM, revenue operations,
-                  and internal tools for Customer Success. For fifteen years I&apos;ve
-                  turned complex ideas into clear talks, open-source projects, and
-                  hands-on workshops — helping developers and teams adopt AI-driven
-                  tools and modern data platforms.
+                  {group.label}
                 </Typography>
-              </MotionBox>
-
-              {/* Two CTAs, not three. "Book a call" lives in the header on every
-                  page, and a third button here wrapped onto its own line at 390px. */}
-              <MotionBox initial="hidden" animate="show" variants={fadeUp} custom={4}>
-                <Stack direction="row" spacing={2} flexWrap="wrap" useFlexGap sx={{ mb: 3.5 }}>
-                  <Button
-                    variant="contained"
-                    size="large"
-                    disableElevation
-                    endIcon={<ArrowForwardIcon />}
-                    component={Link}
-                    href="/blog"
-                    sx={{ px: 3.5, py: 1.4, fontWeight: 600, fontSize: '0.95rem', borderRadius: '4px' }}
-                  >
-                    Read the writing
-                  </Button>
-                  <Button
-                    variant="outlined"
-                    size="large"
-                    endIcon={<AutoAwesomeIcon sx={{ fontSize: '1rem !important' }} />}
-                    component={Link}
-                    href="/ask-ai"
-                    sx={{
-                      borderColor: theme.palette.border.default,
-                      color: theme.palette.text.primary,
-                      px: 3.5,
-                      py: 1.4,
-                      fontWeight: 600,
-                      fontSize: '0.95rem',
-                      borderRadius: '4px',
-                      '&:hover': {
-                        borderColor: theme.palette.primary.main,
-                        backgroundColor: theme.palette.surface.primary,
-                      },
-                    }}
-                  >
-                    Ask my AI
-                  </Button>
-                </Stack>
-              </MotionBox>
-
-              <MotionBox initial="hidden" animate="show" variants={fadeUp} custom={5}>
-                <Stack direction="row" spacing={1}>
-                  <IconButton
-                    href={SOCIAL_LINKS.github}
-                    size="small"
-                    aria-label="GitHub"
-                    sx={{ color: theme.palette.text.secondary, '&:hover': { color: theme.palette.primary.main } }}
-                  >
-                    <GitHubIcon fontSize="small" />
-                  </IconButton>
-                  <IconButton
-                    href={SOCIAL_LINKS.linkedin}
-                    size="small"
-                    aria-label="LinkedIn"
-                    sx={{ color: theme.palette.text.secondary, '&:hover': { color: theme.palette.primary.main } }}
-                  >
-                    <LinkedInIcon fontSize="small" />
-                  </IconButton>
-                </Stack>
-              </MotionBox>
-            </Grid>
-
-            {/* Portrait. It used to be display:none below md, so every phone
-                visitor met a personal brand site with no picture of the person. */}
-            <Grid item xs={12} md={5}>
-              <MotionBox
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, ease: EASE }}
-                sx={{
-                  position: 'relative',
-                  maxWidth: { xs: 260, sm: 300, md: 380 },
-                  mx: { xs: 0, md: 'auto' },
-                }}
-              >
-                <Box
-                  sx={{
-                    position: 'absolute',
-                    inset: 0,
-                    transform: 'translate(18px, 18px)',
-                    border: `1px solid ${theme.palette.primary.main}`,
-                    borderRadius: '4px',
-                    opacity: 0.5,
-                  }}
-                />
-                <Box
-                  sx={{
-                    position: 'relative',
-                    aspectRatio: '4 / 5',
-                    borderRadius: '4px',
-                    overflow: 'hidden',
-                    border: `1px solid ${theme.palette.border.default}`,
-                    boxShadow: theme.shadows[6],
-                    filter: 'grayscale(0.15)',
-                  }}
-                >
-                  <Image
-                    src="/images/headshot.jpg"
-                    alt="Michael Lynn"
-                    fill
-                    sizes="(max-width: 900px) 300px, 380px"
-                    style={{ objectFit: 'cover', objectPosition: 'center top' }}
-                    priority
-                  />
+                <Box component="ul" sx={{ listStyle: 'none', p: 0, m: 0 }}>
+                  {group.items.map((item) => (
+                    <Box component="li" key={item.slug} sx={{ pb: 2 }}>
+                      <Box
+                        component={Link}
+                        href={item.href}
+                        sx={{ color: theme.palette.text.primary, fontWeight: 500, '&:hover': { color: theme.palette.text.primary, textDecoration: 'underline' } }}
+                      >
+                        {item.name}
+                      </Box>
+                      <Typography sx={{ fontSize: '0.875rem', lineHeight: 1.4, color: theme.palette.text.secondary, mt: 0.25, mb: 0 }}>
+                        {item.summary}
+                      </Typography>
+                    </Box>
+                  ))}
                 </Box>
-                <Typography
-                  sx={{
-                    mt: 2,
-                    fontFamily: 'var(--font-mono), monospace',
-                    fontSize: '0.68rem',
-                    letterSpacing: '0.14em',
-                    textTransform: 'uppercase',
-                    color: theme.palette.text.secondary,
-                    textAlign: { xs: 'left', md: 'right' },
-                  }}
-                >
-                  Based in the Northeast US
-                </Typography>
-              </MotionBox>
-            </Grid>
-          </Grid>
+              </Box>
+            ))}
+          </Box>
+          <Box sx={{ mt: 4 }}>
+            <MoreLink href="/projects">All projects, including the archive</MoreLink>
+          </Box>
         </Container>
       </Box>
 
-      {/* ---------- NOW SHOWING ---------- */}
-      <Spotlight items={spotlight} />
-
-      {/* ---------- STATS ---------- */}
-      <Container maxWidth="lg">
-        <Box
-          sx={{
-            display: 'grid',
-            gridTemplateColumns: { xs: 'repeat(2, 1fr)', md: 'repeat(4, 1fr)' },
-            borderBottom: `1px solid ${hairline}`,
-          }}
-        >
-          {stats.map((stat, i) => (
-            <Box
-              key={stat.label}
-              sx={{
-                py: { xs: 3, md: 4 },
-                px: 2,
-                textAlign: 'center',
-                borderLeft: { md: i === 0 ? 'none' : `1px solid ${hairline}` },
-                borderTop: { xs: i > 1 ? `1px solid ${hairline}` : 'none', md: 'none' },
-              }}
-            >
-              <Typography
-                sx={{
-                  fontFamily: 'var(--font-sans), "Helvetica Neue", Arial, sans-serif',
-                  fontWeight: 600,
-                  fontSize: { xs: '2rem', md: '2.75rem' },
-                  lineHeight: 1,
-                  color: theme.palette.text.primary,
-                  mb: 1,
-                }}
-              >
-                {stat.number}
-              </Typography>
-              <Typography
-                sx={{
-                  fontFamily: 'var(--font-mono), monospace',
-                  fontSize: '0.68rem',
-                  letterSpacing: '0.14em',
-                  textTransform: 'uppercase',
-                  color: theme.palette.text.secondary,
-                }}
-              >
-                {stat.label}
-              </Typography>
+      {/* Writing and speaking */}
+      <Container maxWidth="lg" component="section" sx={{ py: SECTION_PY }}>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0,1fr)', md: 'repeat(2, minmax(0,1fr))' }, gap: { xs: 9, md: 12 } }}>
+          <Box component="section" aria-labelledby="writing-title">
+            <SectionTitle id="writing-title" title="Writing" sub="Notes from building things, mostly with AI." />
+            <RowList rows={essays.map((e) => ({ key: e.slug, href: e.href, title: e.title, meta: formatMonth(e.date) }))} />
+            <Box sx={{ mt: 3 }}>
+              <MoreLink href="/blog">All writing</MoreLink>
             </Box>
-          ))}
+          </Box>
+          <Box component="section" aria-labelledby="speaking-title">
+            <SectionTitle id="speaking-title" title="Speaking" sub="More than 200 talks and workshops. The latest:" />
+            <RowList
+              rows={talks.map((t) => ({
+                key: t.slug,
+                href: '/speaking',
+                title: t.title,
+                meta: t.isUpcoming ? `Upcoming, ${formatMonth(t.date)}` : formatMonth(t.date),
+              }))}
+            />
+            <Box sx={{ mt: 3 }}>
+              <MoreLink href="/speaking">All engagements</MoreLink>
+            </Box>
+          </Box>
         </Box>
       </Container>
 
-      {/* ---------- WHAT I DO ---------- */}
-      <Container maxWidth="lg" sx={{ py: SECTION_RHYTHM.normal }}>
-        <SectionHeading
-          eyebrow="What I do"
-          title="Turning hard problems into things people can build with."
-        />
-        <Grid container spacing={{ xs: 4, md: 6 }}>
-          {focusAreas.map((area, i) => (
-            <Grid item xs={12} md={4} key={area.no}>
-              <MotionBox {...reveal} custom={i}>
-                <Typography
-                  sx={{
-                    fontFamily: 'var(--font-mono), monospace',
-                    fontSize: '0.8rem',
-                    color: theme.palette.primary.main,
-                    mb: 2,
-                    letterSpacing: '0.1em',
-                  }}
-                >
-                  {area.no}
-                </Typography>
-                <Divider sx={{ mb: 2.5, borderColor: hairline }} />
-                <Typography
-                  variant="h4"
-                  component="h3"
-                  sx={{
-                    fontFamily: 'var(--font-sans), "Helvetica Neue", Arial, sans-serif',
-                    fontWeight: 600,
-                    fontSize: '1.5rem',
-                    color: theme.palette.text.primary,
-                    mb: 1.5,
-                  }}
-                >
-                  {area.title}
-                </Typography>
-                <Typography sx={{ color: theme.palette.text.secondary, lineHeight: 1.7, fontSize: '1rem' }}>
-                  {area.body}
-                </Typography>
-              </MotionBox>
-            </Grid>
-          ))}
-        </Grid>
-      </Container>
-
-      {/* ---------- THE WORK: skyline + mosaic ---------- */}
-      {showcase.length > 0 && <WorkShowcase items={showcase} themes={themes} />}
-
-      {/* ---------- SPEAKING ---------- */}
-      {talks.length > 0 && (
-        <Box sx={{ borderTop: `1px solid ${hairline}`, backgroundColor: theme.palette.background.paper }}>
-          <Container maxWidth="lg" sx={{ py: SECTION_RHYTHM.normal }}>
-            <Stack
-              direction="row"
-              justifyContent="space-between"
-              alignItems="flex-end"
-              sx={{ mb: { xs: 4, md: 6 } }}
-            >
-              <SectionHeading eyebrow="On stage" title="Recent talks" sx={{ mb: 0 }} />
-              <Button
-                component={Link}
-                href="/speaking"
-                endIcon={<ArrowForwardIcon />}
-                sx={{
-                  color: theme.palette.text.primary,
-                  fontWeight: 600,
-                  flexShrink: 0,
-                  display: { xs: 'none', sm: 'inline-flex' },
-                  '&:hover': { color: theme.palette.primary.main, backgroundColor: 'transparent' },
-                }}
-              >
-                All engagements
-              </Button>
-            </Stack>
-
-            <Box>
-              {talks.map((talk, i) => (
-                <MotionBox
-                  key={talk.slug}
-                  {...reveal}
-                  custom={i}
-                  sx={{
-                    display: 'grid',
-                    gridTemplateColumns: { xs: '1fr', md: '120px 1fr 1fr' },
-                    gap: { xs: 0.75, md: 4 },
-                    alignItems: 'baseline',
-                    py: { xs: 2.5, md: 3 },
-                    px: { xs: 1, md: 2 },
-                    borderTop: `1px solid ${hairline}`,
-                    borderBottom: i === talks.length - 1 ? `1px solid ${hairline}` : 'none',
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      fontFamily: 'var(--font-mono), monospace',
-                      fontSize: '0.72rem',
-                      letterSpacing: '0.08em',
-                      textTransform: 'uppercase',
-                      color: talk.isUpcoming ? theme.palette.primary.main : theme.palette.text.secondary,
-                    }}
-                  >
-                    {formatTalkDate(talk.date)}
-                    {talk.isUpcoming ? ' · Upcoming' : ''}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      fontFamily: 'var(--font-sans), "Helvetica Neue", Arial, sans-serif',
-                      fontWeight: 600,
-                      fontSize: { xs: '1.1rem', md: '1.25rem' },
-                      lineHeight: 1.3,
-                      color: theme.palette.text.primary,
-                    }}
-                  >
-                    {talk.title}
-                  </Typography>
-                  {talk.location && (
-                    <Typography
-                      sx={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 0.75,
-                        color: theme.palette.text.secondary,
-                        fontSize: '0.9rem',
-                      }}
-                    >
-                      <PlaceIcon sx={{ fontSize: '1rem', flexShrink: 0 }} />
-                      {talk.venue || talk.location}
-                    </Typography>
-                  )}
-                </MotionBox>
-              ))}
-            </Box>
-          </Container>
-        </Box>
-      )}
-
-      {/* ---------- CLOSING CTA ----------
-          This used to be a raw Google Calendar appointment iframe: Google's blue
-          buttons, Google Sans pulled in as a fourth font family, and the name
-          rendered as a truncated "Mich… Lynn" — the last thing every visitor saw.
-          The scheduler now lives on /contact, where someone arrives having
-          decided to book. */}
-      <Box sx={{ borderTop: `1px solid ${hairline}` }}>
-        <Container maxWidth="lg" sx={{ py: SECTION_RHYTHM.loose }}>
-          <MotionBox
-            {...reveal}
-            sx={{
-              display: 'flex',
-              flexDirection: { xs: 'column', md: 'row' },
-              alignItems: { xs: 'flex-start', md: 'flex-end' },
-              justifyContent: 'space-between',
-              gap: { xs: 3, md: 6 },
-            }}
-          >
-            <Box sx={{ maxWidth: 620 }}>
-              <Box sx={{ mb: 2.5 }}>
-                <Eyebrow>Let&apos;s talk</Eyebrow>
-              </Box>
-              <Typography
-                variant="h2"
-                sx={{
-                  fontFamily: 'var(--font-sans), "Helvetica Neue", Arial, sans-serif',
-                  fontWeight: 600,
-                  fontSize: { xs: '2rem', md: '2.75rem' },
-                  lineHeight: 1.1,
-                  letterSpacing: '-0.015em',
-                  color: theme.palette.text.primary,
-                  mb: 2,
-                }}
-              >
-                Have something to build or discuss?
-              </Typography>
-              <Typography sx={{ fontSize: { xs: '1.05rem', md: '1.15rem' }, lineHeight: 1.7, color: theme.palette.text.secondary }}>
-                Book a time and we can dig into your project, a collaboration, or
-                whatever&apos;s on your mind.
-              </Typography>
-            </Box>
-            <Button
-              component={Link}
-              href="/contact"
-              variant="contained"
-              size="large"
-              disableElevation
-              endIcon={<ArrowForwardIcon />}
-              sx={{ px: 4, py: 1.6, fontWeight: 600, fontSize: '1rem', borderRadius: '4px', flexShrink: 0 }}
-            >
+      {/* Contact */}
+      <Box component="section" aria-labelledby="contact-title" sx={{ background: band, py: SECTION_PY }}>
+        <Container maxWidth="lg">
+          <Typography variant="h2" id="contact-title" sx={{ fontSize: { xs: '2.25rem', md: '4rem' }, maxWidth: '11em', mb: 2 }}>
+            Have something to build or talk through?
+          </Typography>
+          <Typography sx={{ fontSize: { xs: '1.0625rem', md: '1.1875rem' }, color: theme.palette.text.secondary, maxWidth: '34em', mb: 4 }}>
+            Book a half hour. A project, a collaboration, or a question about any of the above.
+          </Typography>
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px 28px' }}>
+            <Button component={Link} href="/contact" variant="contained" disableElevation sx={{ px: 2.75, py: 1.25, fontSize: '1.0625rem' }}>
               Book a call
             </Button>
-          </MotionBox>
+            <MoreLink href="/about">About me</MoreLink>
+          </Box>
         </Container>
       </Box>
     </Box>
