@@ -78,13 +78,35 @@ export async function getAllPosts(category = null, excludeCategory = null) {
   return posts;
 }
 
+function stripRepeatedTitle(content, title) {
+  if (!title) return content;
+  const lines = content.split('\n');
+  const limit = Math.min(lines.length, 20);
+  for (let i = 0; i < limit; i += 1) {
+    const match = lines[i].match(/^#\s+(.+?)\s*$/);
+    if (match) {
+      if (match[1].trim() === String(title).trim()) {
+        lines.splice(i, 1);
+        return lines.join('\n');
+      }
+      return content;
+    }
+  }
+  return content;
+}
+
 export async function getPostBySlug(slug) {
   const fullPath = path.join(postsDirectory, `${slug}.mdx`);
   
   try {
     const fileContents = fs.readFileSync(fullPath, 'utf8');
-    const { data: frontmatter, content } = matter(fileContents);
-    
+    const { data: frontmatter, content: rawContent } = matter(fileContents);
+
+    // The page template already prints the title as the page's h1. Many posts
+    // repeat it as a `# Title` line near the top of the body, which rendered
+    // the title twice. Drop that line when it matches the frontmatter title.
+    const content = stripRepeatedTitle(rawContent, frontmatter.title);
+
     const mdxSource = await serialize(content, {
       // Posts are first-party MDX from this repo, so keep JSX expression props
       // (e.g. MermaidDiagram chart={`...`}) that next-mdx-remote strips by default.
