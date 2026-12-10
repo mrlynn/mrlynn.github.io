@@ -16,11 +16,11 @@ const loadFont = (file) => readFile(path.join(fontDir, file));
 
 // Night palette, matching the dark theme in src/theme/designSystem.js. The
 // yellow reads at about 10.9:1 on this canvas, so it can carry text here.
-const CANVAS = '#131512';
-const INK = '#e8e6dc';
+const CANVAS = '#000000';
+const INK = '#f5f5f7';
 const MUTED = '#a9a79d';
-const ACCENT = '#e8c547';
-const RULE = '#2d2f2a';
+const ACCENT = '#2997ff';
+const RULE = '#333336';
 
 export default async function OpengraphImage() {
   const [groteskRegular, groteskSemiBold, mono] = await Promise.all([
@@ -49,7 +49,6 @@ export default async function OpengraphImage() {
             fontFamily: 'Fragment Mono',
             fontSize: 22,
             letterSpacing: 2,
-            textTransform: 'uppercase',
             color: ACCENT,
           }}
         >

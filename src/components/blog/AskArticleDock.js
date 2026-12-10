@@ -52,15 +52,14 @@ function MarkdownReply({ content, isDark }) {
         '& li': { mb: 0.25 },
         '& strong': { fontWeight: 600 },
         '& code': {
-          fontFamily: 'var(--font-mono), ui-monospace, monospace',
           fontSize: '0.78rem',
           px: 0.6,
           py: 0.15,
           borderRadius: 0.5,
-          background: isDark ? 'rgba(232, 197, 71, 0.12)' : 'rgba(125, 98, 0, 0.08)',
+          background: isDark ? 'rgba(0, 113, 227, 0.12)' : 'rgba(0, 102, 204, 0.08)',
         },
         '& a': {
-          color: isDark ? '#e8c547' : '#7d6200',
+          color: isDark ? '#2997ff' : '#0066cc',
           textDecoration: 'none',
           '&:hover': { textDecoration: 'underline' },
         },
@@ -86,7 +85,7 @@ function MarkdownReply({ content, isDark }) {
           background: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)',
         },
         '& pre': {
-          background: isDark ? 'rgba(0,0,0,0.35)' : 'rgba(125, 98, 0, 0.05)',
+          background: isDark ? 'rgba(0,0,0,0.35)' : 'rgba(0, 102, 204, 0.05)',
           borderRadius: 1,
           p: 1.25,
           overflow: 'auto',
@@ -107,7 +106,7 @@ function MarkdownReply({ content, isDark }) {
 export default function AskArticleDock({ slug, title, suggestedQuestions }) {
   const theme = useTheme();
   const isDark = theme.palette.mode === 'dark';
-  const accent = isDark ? '#e8c547' : '#7d6200';
+  const accent = isDark ? '#2997ff' : '#0066cc';
 
   const questions =
     suggestedQuestions?.length > 0
@@ -303,7 +302,7 @@ export default function AskArticleDock({ slug, title, suggestedQuestions }) {
                 background: isDark
                   ? 'rgba(24, 26, 23, 0.98)'
                   : 'rgba(247, 246, 241, 0.99)',
-                border: `1px solid ${isDark ? 'rgba(232, 197, 71, 0.28)' : 'rgba(125, 98, 0, 0.22)'}`,
+                border: `1px solid ${isDark ? 'rgba(0, 113, 227, 0.28)' : 'rgba(0, 102, 204, 0.22)'}`,
                 boxShadow: isDark
                   ? '0 18px 48px rgba(0,0,0,0.55)'
                   : '0 18px 48px rgba(19, 21, 18, 0.16)',
@@ -404,17 +403,17 @@ export default function AskArticleDock({ slug, title, suggestedQuestions }) {
                             fontWeight: 500,
                             color: accent,
                             background: isDark
-                              ? 'rgba(232, 197, 71, 0.1)'
-                              : 'rgba(125, 98, 0, 0.07)',
-                            border: `1px solid ${isDark ? 'rgba(232, 197, 71, 0.28)' : 'rgba(125, 98, 0, 0.2)'}`,
+                              ? 'rgba(0, 113, 227, 0.1)'
+                              : 'rgba(0, 102, 204, 0.07)',
+                            border: `1px solid ${isDark ? 'rgba(0, 113, 227, 0.28)' : 'rgba(0, 102, 204, 0.2)'}`,
                             '& .MuiChip-label': {
                               whiteSpace: 'normal',
                               lineHeight: 1.35,
                             },
                             '&:hover': {
                               background: isDark
-                                ? 'rgba(232, 197, 71, 0.18)'
-                                : 'rgba(125, 98, 0, 0.12)',
+                                ? 'rgba(0, 113, 227, 0.18)'
+                                : 'rgba(0, 102, 204, 0.12)',
                             },
                           }}
                         />
@@ -438,8 +437,8 @@ export default function AskArticleDock({ slug, title, suggestedQuestions }) {
                       background:
                         m.role === 'user'
                           ? isDark
-                            ? 'rgba(232, 197, 71, 0.22)'
-                            : 'rgba(125, 98, 0, 0.12)'
+                            ? 'rgba(0, 113, 227, 0.22)'
+                            : 'rgba(0, 102, 204, 0.12)'
                           : isDark
                             ? 'rgba(255,255,255,0.04)'
                             : 'rgba(0,0,0,0.03)',
@@ -523,10 +522,10 @@ export default function AskArticleDock({ slug, title, suggestedQuestions }) {
               background: isDark
                 ? 'rgba(19, 21, 18, 0.94)'
                 : 'rgba(247, 246, 241, 0.96)',
-              border: `1px solid ${isDark ? 'rgba(232, 197, 71, 0.35)' : 'rgba(125, 98, 0, 0.28)'}`,
+              border: `1px solid ${isDark ? 'rgba(0, 113, 227, 0.35)' : 'rgba(0, 102, 204, 0.28)'}`,
               boxShadow: isDark
-                ? '0 10px 36px rgba(0,0,0,0.5), 0 0 0 1px rgba(232, 197, 71, 0.08)'
-                : '0 10px 36px rgba(19, 21, 18, 0.14), 0 0 0 1px rgba(125, 98, 0, 0.06)',
+                ? '0 10px 36px rgba(0,0,0,0.5), 0 0 0 1px rgba(0, 113, 227, 0.08)'
+                : '0 10px 36px rgba(19, 21, 18, 0.14), 0 0 0 1px rgba(0, 102, 204, 0.06)',
               backdropFilter: 'blur(12px)',
               cursor: expanded ? 'default' : 'text',
               transition: 'border-radius 0.2s ease',
@@ -581,9 +580,9 @@ export default function AskArticleDock({ slug, title, suggestedQuestions }) {
                 height: 36,
                 flexShrink: 0,
                 background: accent,
-                color: isDark ? '#131512' : '#fff',
+                color: '#fff',
                 '&:hover': {
-                  background: isDark ? '#ebcb56' : '#5c4800',
+                  background: '#0077ed',
                 },
                 '&.Mui-disabled': {
                   background: isDark

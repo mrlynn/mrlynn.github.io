@@ -22,8 +22,8 @@ export default function AskAIPage() {
         pt: { xs: 10, md: 12 },
         pb: 8,
         background: isDark
-          ? 'linear-gradient(180deg, rgba(201, 165, 43, 0.04) 0%, rgba(201, 165, 43, 0.02) 40%, transparent 100%)'
-          : 'linear-gradient(180deg, rgba(201, 165, 43, 0.05) 0%, rgba(201, 165, 43, 0.03) 40%, transparent 100%)',
+          ? 'linear-gradient(180deg, rgba(0, 113, 227, 0.04) 0%, rgba(0, 113, 227, 0.02) 40%, transparent 100%)'
+          : 'linear-gradient(180deg, rgba(0, 113, 227, 0.05) 0%, rgba(0, 113, 227, 0.03) 40%, transparent 100%)',
       }}
     >
       {/* Hero Header */}
@@ -43,20 +43,18 @@ export default function AskAIPage() {
               px: 2,
               py: 0.75,
               mb: 3,
-              borderRadius: '4px',
-              background: isDark ? 'rgba(232, 197, 71, 0.08)' : 'rgba(201, 165, 43, 0.06)',
-              border: `1px solid ${isDark ? 'rgba(232, 197, 71, 0.2)' : 'rgba(201, 165, 43, 0.15)'}`,
+              borderRadius: '10px',
+              background: isDark ? 'rgba(0, 113, 227, 0.08)' : 'rgba(0, 113, 227, 0.06)',
+              border: `1px solid ${isDark ? 'rgba(0, 113, 227, 0.2)' : 'rgba(0, 113, 227, 0.15)'}`,
             }}
           >
-            <AutoAwesomeIcon sx={{ fontSize: 14, color: isDark ? '#e8c547' : '#7d6200' }} />
+            <AutoAwesomeIcon sx={{ fontSize: 14, color: isDark ? '#2997ff' : '#0066cc' }} />
             <Typography
               sx={{
                 fontSize: '0.72rem',
                 fontWeight: 600,
-                color: isDark ? '#e8c547' : '#7d6200',
+                color: isDark ? '#2997ff' : '#0066cc',
                 letterSpacing: 1,
-                textTransform: 'uppercase',
-                fontFamily: 'var(--font-mono), monospace',
               }}
             >
               AI-Powered
@@ -67,11 +65,10 @@ export default function AskAIPage() {
           <Typography
             variant="h3"
             sx={{
-              fontFamily: 'var(--font-sans), "Helvetica Neue", Arial, sans-serif',
               fontWeight: 700,
               fontSize: { xs: '1.8rem', md: '2.5rem' },
               mb: 2,
-              color: isDark ? '#e8e6dc' : '#131512',
+              color: isDark ? '#f5f5f7' : '#000000',
             }}
           >
             Ask My AI Anything
@@ -107,10 +104,9 @@ export default function AskAIPage() {
               <Box key={sublabel} sx={{ textAlign: 'center' }}>
                 <Typography
                   sx={{
-                    fontFamily: 'var(--font-sans), "Helvetica Neue", Arial, sans-serif',
                     fontWeight: 700,
                     fontSize: '1.3rem',
-                    color: isDark ? '#e8c547' : '#7d6200',
+                    color: isDark ? '#2997ff' : '#0066cc',
                   }}
                 >
                   {label}
@@ -119,9 +115,7 @@ export default function AskAIPage() {
                   sx={{
                     fontSize: '0.7rem',
                     color: theme.palette.text.secondary,
-                    textTransform: 'uppercase',
                     letterSpacing: 0.5,
-                    fontFamily: 'var(--font-mono), monospace',
                   }}
                 >
                   {sublabel}
@@ -142,14 +136,14 @@ export default function AskAIPage() {
                 key={topic}
                 label={topic}
                 size="small"
-                icon={<VerifiedIcon sx={{ fontSize: '13px !important', color: `${isDark ? '#e8c547' : '#7d6200'} !important` }} />}
+                icon={<VerifiedIcon sx={{ fontSize: '13px !important', color: `${isDark ? '#2997ff' : '#0066cc'} !important` }} />}
                 sx={{
                   height: 26,
                   fontSize: '0.7rem',
                   fontWeight: 500,
                   color: theme.palette.text.secondary,
-                  background: isDark ? 'rgba(201, 165, 43, 0.06)' : 'rgba(201, 165, 43, 0.04)',
-                  border: `1px solid ${isDark ? 'rgba(201, 165, 43, 0.12)' : 'rgba(201, 165, 43, 0.08)'}`,
+                  background: isDark ? 'rgba(0, 113, 227, 0.06)' : 'rgba(0, 113, 227, 0.04)',
+                  border: `1px solid ${isDark ? 'rgba(0, 113, 227, 0.12)' : 'rgba(0, 113, 227, 0.08)'}`,
                   '& .MuiChip-icon': { ml: 0.5 },
                 }}
               />

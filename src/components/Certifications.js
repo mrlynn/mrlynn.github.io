@@ -40,7 +40,7 @@ export default function Certifications({
               textAlign: 'center',
               gap: 1.5,
               p: 2,
-              borderRadius: '6px',
+              borderRadius: '14px',
               border: `1px solid ${theme.palette.border.subtle}`,
               textDecoration: 'none',
               transition: 'border-color 0.2s, transform 0.2s',
@@ -71,10 +71,7 @@ export default function Certifications({
             </Typography>
             <Typography
               sx={{
-                fontFamily: 'var(--font-mono), monospace',
                 fontSize: '0.62rem',
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
                 color: theme.palette.text.secondary,
                 mt: 'auto',
               }}

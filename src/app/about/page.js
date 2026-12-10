@@ -31,7 +31,6 @@ export default function AboutPage() {
                   variant="h1"
                   component="h1"
                   sx={{
-                    fontFamily: 'var(--font-sans), "Helvetica Neue", Arial, sans-serif',
                     fontWeight: 600,
                     fontSize: { xs: '2.5rem', sm: '3rem', md: '3.5rem' },
                     lineHeight: 1.1,
@@ -107,7 +106,7 @@ export default function AboutPage() {
                   variant="contained"
                   disableElevation
                   endIcon={<ArrowForwardIcon />}
-                  sx={{ px: 3.5, py: 1.3, fontWeight: 600, borderRadius: '4px' }}
+                  sx={{ px: 3.5, py: 1.3, fontWeight: 600 }}
                 >
                   Read the résumé
                 </Button>
@@ -120,7 +119,6 @@ export default function AboutPage() {
                     px: 3.5,
                     py: 1.3,
                     fontWeight: 600,
-                    borderRadius: '4px',
                     borderColor: theme.palette.border.default,
                     color: theme.palette.text.primary,
                     '&:hover': {
@@ -143,19 +141,9 @@ export default function AboutPage() {
               >
                 <Box
                   sx={{
-                    position: 'absolute',
-                    inset: 0,
-                    transform: 'translate(18px, 18px)',
-                    border: `1px solid ${theme.palette.primary.main}`,
-                    borderRadius: '4px',
-                    opacity: 0.5,
-                  }}
-                />
-                <Box
-                  sx={{
                     position: 'relative',
                     aspectRatio: '4 / 5',
-                    borderRadius: '4px',
+                    borderRadius: '18px',
                     overflow: 'hidden',
                     border: `1px solid ${theme.palette.border.default}`,
                     boxShadow: theme.shadows[6],
