@@ -34,8 +34,8 @@ export default async function BlogPage() {
         )}
       />
       <PageHeader
-        title="Blog Articles"
-        subtitle="A collection of blog articles and thoughts on software development, technology, and other topics."
+        title="Writing"
+        subtitle="Notes on building with AI, developer tools, databases, and the occasional thing that has nothing to do with software."
       />
       <CollectionBrowser
         posts={posts}

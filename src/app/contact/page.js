@@ -38,7 +38,6 @@ export default function ContactPage() {
             variant="h1"
             component="h1"
             sx={{
-              fontFamily: 'var(--font-sans), "Helvetica Neue", Arial, sans-serif',
               fontWeight: 600,
               fontSize: { xs: '2.5rem', sm: '3rem', md: '3.5rem' },
               lineHeight: 1.1,
@@ -68,7 +67,6 @@ export default function ContactPage() {
                 <Typography
                   component="dt"
                   sx={{
-                    fontFamily: 'var(--font-sans), "Helvetica Neue", Arial, sans-serif',
                     fontWeight: 600,
                     fontSize: '1.15rem',
                     mb: 1,

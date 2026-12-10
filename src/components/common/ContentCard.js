@@ -33,7 +33,7 @@ const StyledCard = styled(Card)(({ theme }) => ({
   height: '100%',
   display: 'flex',
   flexDirection: 'column',
-  borderRadius: '6px',
+  borderRadius: '14px',
   border: `1px solid ${theme.palette.border.subtle}`,
   transition: 'transform 0.2s ease-in-out, border-color 0.2s ease-in-out',
   '&:hover': {
@@ -46,7 +46,6 @@ const chipSx = {
   backgroundColor: 'transparent',
   borderColor: 'border.default',
   color: 'text.secondary',
-  fontFamily: 'var(--font-mono), monospace',
   fontSize: '0.68rem',
 };
 
@@ -86,10 +85,7 @@ export default function ContentCard({
           {meta && (
             <Typography
               sx={{
-                fontFamily: 'var(--font-mono), monospace',
                 fontSize: '0.7rem',
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase',
                 color: 'text.secondary',
                 mb: 1,
               }}
@@ -102,7 +98,6 @@ export default function ContentCard({
             variant="h6"
             component="h3"
             sx={{
-              fontFamily: 'var(--font-sans), "Helvetica Neue", Arial, sans-serif',
               fontWeight: 600,
               fontSize: '1.25rem',
               lineHeight: 1.25,
@@ -126,7 +121,6 @@ export default function ContentCard({
                 <Typography
                   component="span"
                   sx={{
-                    fontFamily: 'var(--font-mono), monospace',
                     fontSize: '0.68rem',
                     color: 'text.secondary',
                     alignSelf: 'center',
