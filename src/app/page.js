@@ -3,7 +3,8 @@ import JsonLd from '../components/JsonLd';
 import { graph, webPageNode } from '../lib/structuredData';
 import { getAllPosts } from '../lib/blog';
 import { getSpeakingSummaries } from '../lib/speaking';
-import { toShowcaseItem, pickSpotlight, SHOWCASE_THEMES } from '../lib/showcase';
+import { toShowcaseItem } from '../lib/showcase';
+import { featuredProjects, collectionGroups } from '../lib/curation';
 import HomeClient from '../components/home/HomeClient';
 
 export const metadata = pageMetadata({
@@ -27,11 +28,14 @@ export const metadata = pageMetadata({
 export default async function Home() {
   const [posts, talks] = await Promise.all([getAllPosts(), getSpeakingSummaries()]);
 
-  // Every project and essay, newest first, trimmed to what the showcase draws.
-  // `featured: true` in frontmatter puts a project in the Now Showing reel.
-  const showcase = posts.map(toShowcaseItem);
-  const spotlight = pickSpotlight(showcase);
-  const projectCount = showcase.filter((i) => i.type === 'project').length;
+  // Every project and essay, newest first. Placement comes from frontmatter
+  // (see src/lib/curation.js): six featured tiles, then a short list per
+  // collection. Archived projects stay on /projects only.
+  const items = posts.map(toShowcaseItem);
+  const featured = featuredProjects(items);
+  const groups = collectionGroups(items);
+  const essays = items.filter((i) => i.type === 'essay').slice(0, 3);
+  const recentTalks = talks.filter((t) => t.date).slice(0, 3);
 
   return (
     <>
@@ -50,13 +54,7 @@ export default async function Home() {
           })
         )}
       />
-      <HomeClient
-        spotlight={spotlight}
-        showcase={showcase}
-        themes={SHOWCASE_THEMES.map(({ key, label }) => ({ key, label }))}
-        projectCount={projectCount}
-        talks={talks.slice(0, 4)}
-      />
+      <HomeClient featured={featured} groups={groups} essays={essays} talks={recentTalks} />
     </>
   );
 }
