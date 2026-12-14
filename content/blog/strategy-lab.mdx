@@ -12,6 +12,7 @@ featuredOrder: 1
 collection: "ai"
 platform: "AI system · Mac"
 demoUrl: "https://strategy-lab.mlynn.dev"
+githubUrl: "https://github.com/mrlynn/strategy-lab"
 summary: "Write the rules for a trading idea, backtest it on ten years of prices with real costs, then run it forward on play money. A local model on your Mac explains what happened. It never places an order."
 private: false
 featured: true
@@ -28,9 +29,9 @@ screenshots: [
 ]
 technologies: ["Next.js (App Router)", "Material UI", "TypeScript", "MongoDB time series collections", "Node worker with a MongoDB job queue", "Ollama + Qwen 4 (local)", "TradingView Lightweight Charts", "Electron", "Alpaca, FRED and SEC EDGAR data"]
 caseStudy:
-  role: "My own project. I designed and built all of it, with Claude as co-author on every commit."
+  role: "Solo. I designed and built all of it, with Claude as co-author on every commit."
   timeline: "First working version in four days, December 7 to 10, 2026: 84 commits."
-  status: "I use it every day. Not public yet."
+  status: "Free and open source (AGPL-3.0), with a site and setup guide at strategy-lab.mlynn.dev."
   problem: "I had trading ideas and no honest way to test them. My spreadsheets fell apart once a rule had a third condition, and the retail backtesting sites I tried wouldn't tell me how they filled orders. If the simulator buys at the day's low, a strategy looks great and the result means nothing. I wanted a lab that tests the rules against real costs and a period they never saw, then follows them forward on pretend money, and that has no way to place a real order."
   architecture:
     - name: "Next.js and Material UI app"
@@ -52,12 +53,8 @@ caseStudy:
     - "I checked the first moving-average strategy against a spreadsheet row by row before building anything else on top of it."
   outcome:
     - "About 59,000 lines of TypeScript, built in four days, running on my Mac as a double-click app that starts the web app and the worker together."
-    - "It talked me out of at least one idea: the trend filter on SPY made 2.4% a year in the test period while SPY made 9.5%."
-    - "TBD: Has Strategy Lab changed a real decision you made, or stopped you from one? One sentence on that would make the strongest outcome here."
-  questions:
-    - "Is the 2.4% vs 9.5% trend-filter result a fair thing to call 'talked me out of an idea', or was that only a demo strategy?"
-    - "Any plan or date for a public release I can mention?"
-    - "Anyone besides you using it yet?"
+    - "Released as free, open-source software on GitHub, with a website, full setup documentation and a guided installer."
+    - "The verdicts are blunt on purpose. A trend filter on SPY made 2.4% a year in the test period while SPY made 9.5%, and the result page says that isn't worth the effort."
 ---
 
 <img
@@ -70,7 +67,7 @@ caseStudy:
 
 # Strategy Lab: Test a Trading Idea Before It Costs You Anything
 
-**Platform:** Mac app (Electron), or any browser on your own machine · **Status:** working daily, not released yet
+**Platform:** Mac app (Electron), or any browser on your own machine · **Status:** free and open source · **Code:** [github.com/mrlynn/strategy-lab](https://github.com/mrlynn/strategy-lab)
 
 I have trading ideas the way most people do. Something like "buy when the 50-day average crosses above the 200-day, and get out on a 10% trailing stop." Then I either do nothing with it, or I try it in a spreadsheet that falls apart the moment the rule has a third condition. The retail backtesting sites I tried weren't much better, because none of them would tell me how they filled orders, and a strategy that looks great because the simulator bought at the day's low isn't telling you anything.
 
@@ -183,4 +180,4 @@ The backtest engine is its own package with no I/O, which is what makes runs rep
 
 Setting it up used to take an afternoon of copying keys into a file, so now `npm run setup` walks through it. It installs what's missing, sets up MongoDB locally or on Atlas, explains each free account with a link, tests each key the moment you paste it, and writes the settings file. `npm run doctor` checks the whole setup and changes nothing. For everyday use there's a Mac app. Double-click it and it starts the web app and the worker, opens its own window, and stops both when you quit. After a `git pull` the next launch rebuilds itself.
 
-The first commit was on the morning of December 7, and this is December 10. There have been 84 commits since, every one of them with Claude as co-author. Strategy Lab isn't public yet. If you'd like to try it, [get in touch](/contact).
+The first commit was on the morning of December 7, and this is December 10. There have been 84 commits since, every one of them with Claude as co-author. Strategy Lab is now free and open source. The code and setup guide are at [github.com/mrlynn/strategy-lab](https://github.com/mrlynn/strategy-lab), and the site is [strategy-lab.mlynn.dev](https://strategy-lab.mlynn.dev).
