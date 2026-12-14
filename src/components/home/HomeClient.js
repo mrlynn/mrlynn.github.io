@@ -5,6 +5,7 @@ import { Box, Container, Typography, Button, useTheme } from '@mui/material';
 import Link from 'next/link';
 import Image from 'next/image';
 import { MotionBox, revealOnce } from '../common/motion';
+import { optimizedUrl, responsiveImgProps } from '../../lib/responsiveImage';
 
 /**
  * The home page, in six parts: a short introduction, six featured projects as
@@ -92,7 +93,7 @@ function TileMedia({ item }) {
         component="video"
         ref={videoRef}
         src={item.loop}
-        poster={item.poster || item.image || undefined}
+        poster={optimizedUrl(item.poster || item.image, 1200) || undefined}
         muted
         loop
         playsInline
@@ -103,7 +104,13 @@ function TileMedia({ item }) {
     );
   }
   if (item.image) {
-    return <Box component="img" src={item.image} alt={`${item.name} screenshot`} loading="lazy" sx={mediaSx} />;
+    return <Box
+        component="img"
+        {...responsiveImgProps(item.image, '(max-width: 900px) 100vw, 700px')}
+        alt={`${item.name} screenshot`}
+        loading="lazy"
+        sx={mediaSx}
+      />;
   }
   return null;
 }

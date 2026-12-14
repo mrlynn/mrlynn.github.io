@@ -4,7 +4,7 @@ import { Box, Chip, Stack } from '@mui/material';
 import { GitHub as GitHubIcon, Launch as LaunchIcon, Lock as LockIcon } from '@mui/icons-material';
 import ContentCard from '../common/ContentCard';
 
-export default function ProjectCard({ project }) {
+export default function ProjectCard({ project, ...cardProps }) {
   const {
     slug,
     title,
@@ -76,6 +76,7 @@ export default function ProjectCard({ project }) {
       description={description}
       chips={stack}
       footer={footer}
+      {...cardProps}
     />
   );
 }

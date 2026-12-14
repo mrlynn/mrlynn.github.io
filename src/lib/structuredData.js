@@ -42,6 +42,8 @@ export function personNode() {
     '@type': 'Person',
     '@id': PERSON_ID,
     name: personalInfo.name,
+    givenName: 'Michael',
+    familyName: 'Lynn',
     url: `${SITE_URL}/`,
     image: {
       '@type': 'ImageObject',
@@ -152,6 +154,7 @@ export function articleNode({
   updated,
   path,
   tags,
+  aboutId,
 }) {
   const url = absoluteUrl(path);
   return {
@@ -172,6 +175,55 @@ export function articleNode({
     inLanguage: 'en-US',
     keywords: tags && tags.length ? tags.join(', ') : undefined,
     isPartOf: { '@id': WEBSITE_ID },
+    about: aboutId ? { '@id': aboutId } : undefined,
+  };
+}
+
+/** Frontmatter `platform` labels ("Google TV · Mac") to operating systems. */
+const PLATFORM_OS = [
+  [/\bMac\b/, 'macOS'],
+  [/iPhone|iPad/, 'iOS'],
+  [/Google TV|Android TV/, 'Android TV'],
+  [/Web app|Browser/, 'Web browser'],
+];
+
+/** Only the categories a project's own labels make plain; otherwise none. */
+function applicationCategory({ platform = '', collection }) {
+  if (/game/i.test(platform)) return 'GameApplication';
+  if (collection === 'tools' || /CLI|npm/.test(platform)) return 'DeveloperApplication';
+  if (collection === 'wellbeing') return 'HealthApplication';
+  return undefined;
+}
+
+/**
+ * The thing a project page is about: the app itself, as its own entity.
+ *
+ * The page was described only as a BlogPosting, so to a crawler /projects/faceswap
+ * was an article that happened to mention software. This node says there is
+ * an application called FaceSwap, made by the Person, that runs on macOS and
+ * lives at macfaceswap.com, and the article points at it with `about`.
+ *
+ * No `offers` or ratings. Several apps are free, but a price of 0 is a claim
+ * about a product's terms, and the frontmatter doesn't record those.
+ */
+export function softwareNode({ title, summary, description, image, path, platform, collection, demoUrl, githubUrl }) {
+  const pageUrl = absoluteUrl(path);
+  const os = PLATFORM_OS.filter(([re]) => re.test(platform || '')).map(([, name]) => name);
+  const live = demoUrl && /^https?:/.test(demoUrl) ? demoUrl : undefined;
+  return {
+    '@type': 'SoftwareApplication',
+    '@id': `${pageUrl}#software`,
+    // "FaceSwap: Blur, Hide or Swap…" is the article's headline; the app is "FaceSwap".
+    name: String(title).split(':')[0].trim(),
+    description: summary || description,
+    url: live || pageUrl,
+    image: absoluteUrl(image),
+    operatingSystem: os.length ? os.join(', ') : undefined,
+    applicationCategory: applicationCategory({ platform, collection }),
+    author: { '@id': PERSON_ID },
+    creator: { '@id': PERSON_ID },
+    sameAs: githubUrl ? [githubUrl] : undefined,
+    subjectOf: { '@id': `${pageUrl}#article` },
   };
 }
 

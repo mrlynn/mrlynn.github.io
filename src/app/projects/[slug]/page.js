@@ -1,6 +1,6 @@
 import { coverImageSize } from '../../../lib/imageSize';
 import JsonLd from '../../../components/JsonLd';
-import { absoluteUrl, articleNode, breadcrumbNode, graph } from '../../../lib/structuredData';
+import { absoluteUrl, articleNode, breadcrumbNode, graph, softwareNode } from '../../../lib/structuredData';
 import { getPostBySlug, getAllPosts } from '../../../lib/blog';
 import { BlogLayout } from '../../../components/blog/BlogLayout';
 import BlogPostContent from '../../../components/blog/BlogPostContent';
@@ -99,7 +99,24 @@ export default async function Project(props) {
   // disagree about which picture represents this project.
   const card = projectCardImage(project, params.slug);
 
+  // Only projects with a platform label are software someone can run; the
+  // older write-ups without one stay plain articles.
+  const software = project.platform
+    ? softwareNode({
+        title: project.title,
+        summary: project.summary,
+        description: project.description,
+        image: card.url,
+        path: `/projects/${params.slug}`,
+        platform: project.platform,
+        collection: project.collection,
+        demoUrl: project.private ? null : project.demoUrl,
+        githubUrl: project.githubUrl,
+      })
+    : null;
+
   const articleGraph = graph(
+    software,
     articleNode({
       title: project.title,
       description: project.description,
@@ -108,6 +125,7 @@ export default async function Project(props) {
       updated: project.updated,
       path: `/projects/${params.slug}`,
       tags: project.tags,
+      aboutId: software ? software['@id'] : undefined,
     }),
     breadcrumbNode([
       { name: 'Projects', path: '/projects' },

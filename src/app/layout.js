@@ -107,32 +107,41 @@ export default function RootLayout({ children }) {
           title="Michael Lynn — Writing"
           href="/feed.xml"
         />
-        {/* Google Analytics */}
-        <Script
-          strategy="afterInteractive"
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`}
-        />
-        <Script
-          id="google-analytics"
-          strategy="afterInteractive"
-        >
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${GA_TRACKING_ID}', {
-              page_path: window.location.pathname,
-              send_page_view: true,
-              page_title: document.title,
-              page_location: window.location.href,
-              page_referrer: document.referrer,
-              transport_type: 'beacon',
-              anonymize_ip: true,
-              cookie_flags: 'SameSite=None;Secure',
-              debug_mode: window.location.hostname === 'localhost',
-            });
-          `}
-        </Script>
+        {/*
+          Google Analytics, only when an ID is configured. Without the guard a
+          build with no NEXT_PUBLIC_GA_ID requested gtag/js?id=undefined on every
+          page: a wasted request, a console error, and a lower Best Practices
+          score.
+        */}
+        {GA_TRACKING_ID && (
+          <>
+            <Script
+              strategy="afterInteractive"
+              src={`https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`}
+            />
+            <Script
+              id="google-analytics"
+              strategy="afterInteractive"
+            >
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', '${GA_TRACKING_ID}', {
+                  page_path: window.location.pathname,
+                  send_page_view: true,
+                  page_title: document.title,
+                  page_location: window.location.href,
+                  page_referrer: document.referrer,
+                  transport_type: 'beacon',
+                  anonymize_ip: true,
+                  cookie_flags: 'SameSite=None;Secure',
+                  debug_mode: window.location.hostname === 'localhost',
+                });
+              `}
+            </Script>
+          </>
+        )}
       </head>
       <body style={{ margin: 0, padding: 0 }}>
         <ErrorBoundary>

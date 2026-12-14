@@ -3,6 +3,7 @@
 import { Box, Container, Typography, useTheme } from '@mui/material';
 import { ExpandMore as ExpandMoreIcon } from '@mui/icons-material';
 import Link from 'next/link';
+import { responsiveImgProps } from '../../lib/responsiveImage';
 
 /**
  * Work: one section per collection, each a grid of cards, then the archive
@@ -17,7 +18,7 @@ function hostOf(url) {
   }
 }
 
-function ProjectCard({ item }) {
+function ProjectCard({ item, eager = false }) {
   const theme = useTheme();
   const cover = item.poster || item.image;
   const live = item.demoUrl && /^https?:/.test(item.demoUrl) ? item.demoUrl : null;
@@ -44,9 +45,12 @@ function ProjectCard({ item }) {
         {cover && (
           <Box
             component="img"
-            src={cover}
+            {...responsiveImgProps(cover, '(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 400px')}
             alt=""
-            loading="lazy"
+            // The first cards are the page's largest paint on a phone, so they
+            // load straight away; the rest wait until they're near the screen.
+            loading={eager ? 'eager' : 'lazy'}
+            fetchPriority={eager ? 'high' : undefined}
             sx={{
               width: '100%',
               height: '100%',
@@ -201,7 +205,7 @@ export default function WorkClient({ collections = [], archive = [] }) {
         </Box>
       </Container>
 
-      {collections.map((c) => (
+      {collections.map((c, ci) => (
         <Container key={c.key} maxWidth="lg" component="section" id={c.key} aria-labelledby={`${c.key}-title`} sx={{ pt: { xs: 5, md: 7 }, scrollMarginTop: '72px' }}>
           <Typography variant="h2" id={`${c.key}-title`} sx={{ fontSize: { xs: '1.75rem', md: '2.25rem' }, mb: 3 }}>
             {c.label}
@@ -213,8 +217,8 @@ export default function WorkClient({ collections = [], archive = [] }) {
               gap: 2.5,
             }}
           >
-            {c.items.map((item) => (
-              <ProjectCard key={item.slug} item={item} />
+            {c.items.map((item, i) => (
+              <ProjectCard key={item.slug} item={item} eager={ci === 0 && i < 3} />
             ))}
           </Box>
         </Container>

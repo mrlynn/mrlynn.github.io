@@ -59,6 +59,11 @@ export default function ContentCard({
   chips = [],
   maxChips = 4,
   footer,
+  // Lists that sit straight under the page's h1 (Writing) pass 'h2', so the
+  // heading outline doesn't skip a level.
+  headingComponent = 'h3',
+  // The first card in a list is usually the largest paint on a phone.
+  priority = false,
 }) {
   const visible = chips.slice(0, maxChips);
   const overflow = chips.length - visible.length;
@@ -74,6 +79,7 @@ export default function ContentCard({
                 alt=""
                 fill
                 sizes={CARD_IMAGE_SIZES}
+                priority={priority}
                 style={{ objectFit: 'cover' }}
               />
             </ThumbFrame>
@@ -96,7 +102,7 @@ export default function ContentCard({
 
           <Typography
             variant="h6"
-            component="h3"
+            component={headingComponent}
             sx={{
               fontWeight: 600,
               fontSize: '1.25rem',
