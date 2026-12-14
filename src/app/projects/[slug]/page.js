@@ -6,6 +6,7 @@ import { BlogLayout } from '../../../components/blog/BlogLayout';
 import BlogPostContent from '../../../components/blog/BlogPostContent';
 import { notFound } from 'next/navigation';
 import { SITE_URL } from '../../../lib/siteUrl';
+import CaseStudy from '../../../components/projects/CaseStudy';
 
 export async function generateStaticParams() {
   const projects = await getAllPosts('project');
@@ -127,6 +128,7 @@ export default async function Project(props) {
         demoUrl={project.private ? null : project.demoUrl}
         platform={project.platform}
         githubUrl={project.githubUrl}
+        preface={project.caseStudy ? <CaseStudy data={project.caseStudy} /> : null}
       >
         <BlogPostContent post={project} slug={params.slug} />
       </BlogLayout>

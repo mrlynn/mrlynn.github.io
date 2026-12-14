@@ -26,6 +26,36 @@ screenshots: [
 ]
 technologies: ["Next.js 16", "React 19", "Material UI", "MongoDB Atlas", "Better Auth", "Web Audio API", "Web Push", "AI SDK + AI Gateway", "Claude", "ffmpeg", "Vercel"]
 demoUrl: "https://stillpoint.mlynn.dev"
+caseStudy:
+  role: "My own project. I designed and built it, wrote the guide scripts, and recorded one of the six guide voices myself."
+  timeline: "About 60 commits in three days, November 2026."
+  status: "Live and free at stillpoint.mlynn.dev."
+  problem: "Most people I know who've tried meditating have quit, and the reasons are always the same few: I can't stop thinking, I can't sit still, I'm bad at it. Those aren't real problems. They're signs the first session was too long and aimed at the wrong goal. So I wanted an app whose first session is one breath, done before you've made an account, and that adds a little each day."
+  architecture:
+    - name: "Next.js 16 and Material UI on Vercel"
+      detail: "Installs to an iPhone Home Screen and runs full screen. The scenery is SVG drawn live, so the sun on the front page is the first session."
+    - name: "Session player on the Web Audio clock"
+      detail: "Bells are scheduled ahead on the audio clock, so they ring on time when the phone throttles the page. Bells, rain, ocean and noise are synthesized in the browser. Only the guide's voice is a recording."
+    - name: "MongoDB Atlas and Better Auth"
+      detail: "Google sign-in, with users and sessions in the same database. Every data route checks the session and scopes its query to that user."
+    - name: "Streaks, stats and recommendations"
+      detail: "Pure functions in one file with tests beside them. The client sends its local date, so streaks follow your time zone and not the server's."
+    - name: "Scheduled reminders with Web Push"
+      detail: "A Vercel schedule runs every five minutes and sends each reminder that's due in your own time zone. Tapping it opens a one-minute sit."
+    - name: "Claude through Vercel's AI Gateway"
+      detail: "Haiku answers a journal note in 40 words or less. Sonnet writes an optional weekly letter. A note that suggests danger never reaches a model and gets a fixed message pointing to 988."
+  decisions:
+    - "The thing you count is coming back. Tap when your mind wanders, and afterwards you see how many times you returned, instead of a score for staying still."
+    - "Sleep sessions dim to nearly black, the guide gets quieter and goes silent after 60% of the sit, and no bell rings at the end."
+    - "Guide lines are recorded one clip per line, named by a hash of the text, so editing a line re-records only that line."
+    - "I built a mode that read your breathing from the phone lying on your belly, found it too unreliable to be calming, and took it out the same day."
+  outcome:
+    - "Live and free. The first session works with no account."
+    - "A ten-day First Steps path and a 30-day Foundations path, with six guide voices including mine, cleaned by an ffmpeg chain that cut hum by about 12 dB on my noisiest take."
+    - "TBD: How many people have signed up or finished First Steps? Even a rough number helps."
+  questions:
+    - "Any usage numbers: sign-ups, sits, people who finished First Steps?"
+    - "Has anyone told you it got them meditating? A short quote would be a strong outcome."
 ---
 
 <img

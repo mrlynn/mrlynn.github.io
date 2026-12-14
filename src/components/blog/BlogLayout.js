@@ -38,6 +38,9 @@ export function BlogLayout({
   // Project pages pass the platform label ("Mac app") to show in place of the
   // date line, and get a "Visit <host>" button instead of "Live demo".
   platform,
+  // Rendered at header width under the cover image: project pages put the
+  // case-study summary here, ahead of the long write-up.
+  preface,
   enableAskArticle = false,
   askSuggestedQuestions,
 }) {
@@ -174,12 +177,16 @@ export function BlogLayout({
               />
             </Box>
           )}
+
+          {preface}
         </Box>
       </Container>
 
       <Container maxWidth="lg">
         <Box
+          id="story"
           sx={{
+            scrollMarginTop: '64px',
             maxWidth: MEASURE,
             mx: 'auto',
             // ch resolves against this element's own font size, so the measure
