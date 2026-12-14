@@ -27,6 +27,37 @@ screenshots: [
   "/images/projects/strategy-lab/congress.jpg"
 ]
 technologies: ["Next.js (App Router)", "Material UI", "TypeScript", "MongoDB time series collections", "Node worker with a MongoDB job queue", "Ollama + Qwen 4 (local)", "TradingView Lightweight Charts", "Electron", "Alpaca, FRED and SEC EDGAR data"]
+caseStudy:
+  role: "My own project. I designed and built all of it, with Claude as co-author on every commit."
+  timeline: "First working version in four days, December 7 to 10, 2026: 84 commits."
+  status: "I use it every day. Not public yet."
+  problem: "I had trading ideas and no honest way to test them. My spreadsheets fell apart once a rule had a third condition, and the retail backtesting sites I tried wouldn't tell me how they filled orders. If the simulator buys at the day's low, a strategy looks great and the result means nothing. I wanted a lab that tests the rules against real costs and a period they never saw, then follows them forward on pretend money, and that has no way to place a real order."
+  architecture:
+    - name: "Next.js and Material UI app"
+      detail: "The rule builder, backtest results, the Today page, play-money pots and the market hub. It never runs a backtest itself. It writes a job document to MongoDB and follows its progress."
+    - name: "MongoDB job queue"
+      detail: "A worker claims each job with a 60-second lease and renews it while it works. If the worker dies mid-job the lease runs out and the job gets picked up again."
+    - name: "Node worker"
+      detail: "Runs backtests, plus the nightly work after the close: prices, signals, pots, news, Congress filings and the S&P 500 screener."
+    - name: "Backtest engine package"
+      detail: "No I/O at all, which is what makes runs reproducible. Rules are checked after each close and fill at the next open with slippage and commission."
+    - name: "MongoDB time series and versioned strategies"
+      detail: "Daily bars keyed on symbol and date, stored raw, with splits and dividends applied at run time. Strategy versions are insert-only, so an old result always points at the rules that made it."
+    - name: "Local model through Ollama"
+      detail: "Qwen 4 on the Mac by default. The app works out every number first and hands the model a numbered fact sheet to cite. A number that isn't on the sheet gets a warning."
+  decisions:
+    - "Orders fill at the next day's open, and I tested that instead of trusting it. Each indicator has a test that deletes every later day and checks its value doesn't change. About 290 tests in all."
+    - "Every run is split 70/30 into a training period and a test period the rules never saw, and both are shown next to just holding SPY. The verdict says so when a strategy falls apart in the test period."
+    - "The model explains numbers and never computes them. A 30-question test bench scores models on citations, made-up numbers and anything that sounds like advice."
+    - "I checked the first moving-average strategy against a spreadsheet row by row before building anything else on top of it."
+  outcome:
+    - "About 59,000 lines of TypeScript, built in four days, running on my Mac as a double-click app that starts the web app and the worker together."
+    - "It talked me out of at least one idea: the trend filter on SPY made 2.4% a year in the test period while SPY made 9.5%."
+    - "TBD: Has Strategy Lab changed a real decision you made, or stopped you from one? One sentence on that would make the strongest outcome here."
+  questions:
+    - "Is the 2.4% vs 9.5% trend-filter result a fair thing to call 'talked me out of an idea', or was that only a demo strategy?"
+    - "Any plan or date for a public release I can mention?"
+    - "Anyone besides you using it yet?"
 ---
 
 <img

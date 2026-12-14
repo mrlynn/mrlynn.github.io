@@ -21,6 +21,37 @@ screenshots: [
 ]
 technologies: ["Swift / SwiftUI", "AppKit", "Apple Speech", "WhisperKit", "Ollama", "Anthropic / OpenAI-compatible APIs", "Deepgram (optional)", "Chrome extension", "Model Context Protocol"]
 demoUrl: "https://lozenge.ai"
+caseStudy:
+  role: "My own project. I designed and built the Mac app, the Chrome extension for Google Slides and the MCP server."
+  timeline: "TBD: When did you start Lozenge, and how long did it take to reach the September 2026 release?"
+  status: "Early release, free for now, at lozenge.ai."
+  problem: "A lot of my job is live demos with my whole screen shared. Every time I looked at a script on a second monitor the room watched me look away, and when I put it on the main screen it showed up in the share. The Mac teleprompters I tried either scrolled at a speed I had to guess, or sat in a normal window that a screen share picked up like anything else."
+  architecture:
+    - name: "SwiftUI app with a thin AppKit layer"
+      detail: "AppKit handles window policy, key handling, speech and the Keychain. No Electron."
+    - name: "Windows left out of capture"
+      detail: "Every window the app opens, down to the Open and Save panels and the phone remote's QR code, sets sharingType to none, so Zoom, Meet and Slack leave it out of a full-desktop share."
+    - name: "Listening Sync"
+      detail: "On-device speech, Apple's engine on macOS 26 and WhisperKit before that, matched against the current beat of the script. It waits for a strong match and a short dwell before advancing."
+    - name: "Listen mode and research cards"
+      detail: "A live transcript with speaker labels. When a question lands, a card shows talking points from a folder of your own documents and names the files it used."
+    - name: "Your own model provider"
+      detail: "Research and wrap-ups go to the provider you set up with your own key, or to Ollama running locally. Keys live in the Keychain. There is no Lozenge server."
+    - name: "MCP server and Slides bridge"
+      detail: "An agent can write scripts and templates in the app's own formats, and a Chrome extension moves a Google Slides deck as you advance."
+  decisions:
+    - "The script follows your voice, not a timer, and it would rather wait than run ahead."
+    - "No account and no server. A field marked Never send can't reach a model by any route, and that rule is pinned with tests."
+    - "Nothing listens until you press Start, follow-up emails open as drafts, and Slack updates post only when you press Post."
+    - "A make check runs the Swift tests, an MCP smoke test and a shortcut-collision check before every push."
+  outcome:
+    - "Released as an early, free version for macOS 14 and later, on Apple silicon and Intel."
+    - "It went from a prompter for my own demos to a tool for interviews, customer calls and postmortems, with 16 templates."
+    - "TBD: Have you used it in a real talk or demo, and how did it go? How many people have downloaded it?"
+  questions:
+    - "When did Lozenge start, and how long did it take to get to the September release?"
+    - "Have you used it on stage or in a customer demo? Which event?"
+    - "Any download or user numbers from lozenge.ai?"
 ---
 
 # Lozenge: A Teleprompter the Room Can't See

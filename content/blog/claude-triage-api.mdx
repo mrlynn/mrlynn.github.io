@@ -18,6 +18,36 @@ date: "2026-08-29"
 updated: "2026-08-30"
 author: "Michael Lynn"
 technologies: ["Claude API", "TypeScript", "Python", "FastAPI", "Zod", "Next.js", "Docusaurus", "MongoDB Atlas", "Server-Sent Events"]
+caseStudy:
+  role: "Personal project. I wrote the service, the eleven labs, the instructor guide, the Northwind storefront and the production version, triage-api. It isn't affiliated with Cursor."
+  timeline: "Published August 2026, with the course growing from six labs to eleven."
+  status: "Course and storefront live. Both repos open source."
+  problem: "Most Claude API tutorials teach one feature at a time and stop just before the uncomfortable part: output reliable enough for code to consume, tools with limits, noticing when a cost saving quietly stops working, and deciding whether the thing is safe to put in front of customers. And I'd heard, in Developer Days interviews at MongoDB, about a real company that left a child's injury report unrouted for three days because it opened with 'probably nothing'."
+  architecture:
+    - name: "Northwind storefront"
+      detail: "A fake outdoor retailer at northwind.mlynn.dev. File a ticket and watch Claude classify it live, rate-limited and spend-capped through MongoDB Atlas, failing closed."
+    - name: "Triage service, four routes"
+      detail: "TypeScript. /v1/triage for structured output, /v1/resolve for tool use, /v1/draft for streaming over SSE and /v1/estimate for token counting. Each builds on the one before."
+    - name: "Claude Messages API"
+      detail: "One Zod schema is the model's output constraint, the runtime validator and the TypeScript type. A policy handbook of about 1,400 words is prompt-cached across every route."
+    - name: "Eval harness"
+      detail: "Deterministic scoring plus an LLM judge. CI gates on the deterministic half."
+    - name: "triage-api for production"
+      detail: "The same technique behind a config seam: policy packs, a data provider interface, signed webhook ingest for Chatwoot, Zammad, Zendesk and GitHub Issues, a reviewer queue, and escalated tickets kept only in redacted form under a MongoDB TTL index."
+  decisions:
+    - "CI gates on the deterministic eval, not the LLM judge. Three runs of the tone judge on the same four cases scored 3/4, 1/4 and 2/4."
+    - "Usage on /v1/resolve is summed across every turn. Reporting only the last message under-reports a five-turn loop by about five times."
+    - "The tool trace comes back with every decision, because in support tooling showing your work is an audit requirement."
+    - "In triage-api, a guardrail that can't run says so. With no customer lookup the refund ceiling can't be checked, so those refunds escalate and /readyz reports it, instead of being approved while the summary reads 0 violations."
+  outcome:
+    - "A course at triage.mlynn.dev: a four-hour core of seven labs, an optional second day, a capstone, seven interactive playgrounds, an auto-scored assessment and an instructor guide with a run of show."
+    - "Prompt caching made a warm triage call 81% cheaper, and the course teaches the part people miss: the cold call costs more than no caching at all."
+    - "The ambiguous eval case scores 0.45 to 0.50 confidence against about 0.84 on cases that pass, which is what makes threshold routing workable."
+    - "TBD: Has anyone taught or taken the course (a workshop, a team, a count of learners), or forked triage-api?"
+  questions:
+    - "Have you run the course as a workshop anywhere, or had teams take it? Numbers or names?"
+    - "Any stars, forks or outside contributions on claude-triage-api or triage-api worth citing?"
+    - "Is it fine to name the injury-report story as coming from Developer Days interviews at MongoDB, as the write-up does?"
 ---
 
 # Claude Triage API

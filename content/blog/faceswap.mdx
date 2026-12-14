@@ -25,6 +25,36 @@ screenshots: [
 ]
 technologies: ["Swift / SwiftUI", "Core ML", "CoreMediaIO camera extension", "AVFoundation", "ScreenCaptureKit", "Vision", "Python + coremltools"]
 demoUrl: "https://macfaceswap.com"
+caseStudy:
+  role: "My own project. I built the Swift app, the camera extension, the model conversion scripts, the site and the guide."
+  timeline: "Six days and 114 commits from the first commit to version 1.0, November 2026."
+  status: "Version 1.0 is out, free, signed and notarized."
+  problem: "I wanted to leave my camera on in a call without actually being on camera. Blurring a face inside one app isn't hard. Doing it live, in every call app at once, with no plug-ins and without sending a single frame off the Mac is the harder version, and once that worked, swapping in a different face was the obvious next step."
+  architecture:
+    - name: "Camera capture"
+      detail: "AVFoundation, locked to 720p at 30 frames a second, because USB webcams left alone drift down to about 20 with uneven gaps."
+    - name: "Face detector (SCRFD on Core ML)"
+      detail: "Finds each face and five points on it. About 13 ms a frame on an M4 Pro."
+    - name: "Alignment and swap model (Core ML)"
+      detail: "The five points line the face up with the model's template, the model swaps a 128 × 128 square from a 512-number identity vector, and the result goes back through the inverse alignment with a soft mask. About 50 ms per face."
+    - name: "FaceSwap Camera (CoreMediaIO extension)"
+      detail: "Shows up as an ordinary camera in Zoom, Meet, FaceTime, Teams and browsers, with no plug-in for any of them."
+    - name: "Model catalogue"
+      detail: "Swap models install separately as versioned, hashed packs, checked against hashes the app already carries. A pack that fails to load leaves the working one in place."
+  decisions:
+    - "A swap is never reused on a later frame. Newer frames replace ones still waiting for the model, so the face can't lag behind your head."
+    - "Most of the effort went into jitter, not speed. The app logs how far the five face points move between frames as a share of the distance between your eyes, and that was the number I kept pushing down."
+    - "I converted every model from ONNX to Core ML with scripts that compare the converted output with the original and print the difference."
+    - "The swap models are licensed for non-commercial research only, so the public download leaves them out instead of quietly bundling them. Everything else works without them."
+    - "Borrowing a face from a call keeps nothing: the screenshot is discarded once faces are read, the face can't be saved, and the picture is always labelled Altered while you wear it."
+  outcome:
+    - "Version 1.0 shipped on GitHub with a site and a full guide at macfaceswap.com."
+    - "One swapped face runs at about 20 frames a second on an M4 Pro, entirely on the Mac."
+    - "TBD: Download count for the 1.0 release, or any response you've had to it."
+  questions:
+    - "How many downloads has the GitHub release had? (I couldn't read release stats from here.)"
+    - "Did you also build macfaceswap.com and the guide yourself? I wrote that you did."
+    - "Any word on the model licensing, so Swap can reach the public build?"
 ---
 
 <img
