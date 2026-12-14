@@ -6,7 +6,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Eyebrow from '../../components/common/Eyebrow';
 import { SECTION_RHYTHM } from '../../components/common/Section';
-import { MotionBox, fadeUp, EASE } from '../../components/common/motion';
 import CareerTimeline from '../../components/about/CareerTimeline';
 import Certifications from '../../components/Certifications';
 import GitHubActivity from '../../components/GitHubActivity';
@@ -17,16 +16,18 @@ export default function AboutPage() {
 
   return (
     <Box>
-      {/* Bio */}
+      {/* Bio. No entrance animation here: this text is the page's largest
+          element, and fading it up from opacity 0 kept it from painting until
+          hydration, which put LCP past 5 seconds on a mid-range phone. */}
       <Box sx={{ background: theme.palette.background.mesh }}>
         <Container maxWidth="lg" sx={{ py: SECTION_RHYTHM.normal }}>
           <Grid container spacing={{ xs: 5, md: 8 }} alignItems="flex-start">
             <Grid item xs={12} md={7}>
-              <MotionBox initial="hidden" animate="show" variants={fadeUp} custom={0}>
+              <Box>
                 <Eyebrow>About</Eyebrow>
-              </MotionBox>
+              </Box>
 
-              <MotionBox initial="hidden" animate="show" variants={fadeUp} custom={1}>
+              <Box>
                 <Typography
                   variant="h1"
                   component="h1"
@@ -41,9 +42,9 @@ export default function AboutPage() {
                 >
                   Michael Lynn
                 </Typography>
-              </MotionBox>
+              </Box>
 
-              <MotionBox initial="hidden" animate="show" variants={fadeUp} custom={2}>
+              <Box>
                 <Box
                   sx={{
                     maxWidth: '58ch',
@@ -91,14 +92,9 @@ export default function AboutPage() {
                     .
                   </Typography>
                 </Box>
-              </MotionBox>
+              </Box>
 
-              <MotionBox
-                initial="hidden"
-                animate="show"
-                variants={fadeUp}
-                custom={3}
-                sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, mt: 4 }}
+              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, mt: 4 }}
               >
                 <Button
                   component={Link}
@@ -129,14 +125,11 @@ export default function AboutPage() {
                 >
                   Download PDF
                 </Button>
-              </MotionBox>
+              </Box>
             </Grid>
 
             <Grid item xs={12} md={5}>
-              <MotionBox
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, ease: EASE }}
+              <Box
                 sx={{ position: 'relative', maxWidth: { xs: 280, md: 400 }, mx: { xs: 0, md: 'auto' } }}
               >
                 <Box
@@ -158,7 +151,7 @@ export default function AboutPage() {
                     priority
                   />
                 </Box>
-              </MotionBox>
+              </Box>
             </Grid>
           </Grid>
         </Container>

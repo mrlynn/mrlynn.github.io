@@ -5,7 +5,7 @@ import ContentCard, { CARD_IMAGE_SIZES } from '../common/ContentCard';
 
 export { CARD_IMAGE_SIZES };
 
-export default function BlogCard({ post }) {
+export default function BlogCard({ post, ...cardProps }) {
   const { title, description, date, image, tags = [], slug, readingTime } = post;
 
   const meta = [
@@ -23,6 +23,7 @@ export default function BlogCard({ post }) {
       title={title}
       description={description}
       chips={tags}
+      {...cardProps}
     />
   );
 }

@@ -1,7 +1,16 @@
 'use client';
 
 import { Box, Button, Paper, useTheme } from '@mui/material';
-import GitHubCalendar from 'react-github-calendar';
+import dynamic from 'next/dynamic';
+
+// The calendar and its date library are about 165 KB of JavaScript for a
+// section at the bottom of /about. Loaded on its own, after the page, so the
+// bio and photo don't wait on it. The placeholder keeps the card's height so
+// nothing shifts when it arrives.
+const GitHubCalendar = dynamic(() => import('react-github-calendar'), {
+  ssr: false,
+  loading: () => <Box sx={{ height: 150 }} aria-hidden="true" />,
+});
 import Link from 'next/link';
 import { ArrowForward as ArrowForwardIcon } from '@mui/icons-material';
 import SectionHeading from './common/SectionHeading';

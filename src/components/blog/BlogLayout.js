@@ -4,7 +4,12 @@ import { Box, Button, Container, Typography, useTheme } from '@mui/material';
 import Image from 'next/image';
 import { GitHub as GitHubIcon, Launch as LaunchIcon } from '@mui/icons-material';
 import ShareButton from '../ShareButton';
-import AskArticleDock from './AskArticleDock';
+import dynamic from 'next/dynamic';
+
+// The Ask dock pulls in react-markdown and its parser (about 150 KB of
+// JavaScript). Most articles and every project page never show it, so it loads
+// only when a page turns it on, and after the article itself is interactive.
+const AskArticleDock = dynamic(() => import('./AskArticleDock'), { ssr: false });
 
 /**
  * The article template.

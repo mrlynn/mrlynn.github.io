@@ -159,12 +159,12 @@ export default function CollectionBrowser({
           </Box>
         ) : (
           <Grid container spacing={4}>
-            {visible.map((post) => (
+            {visible.map((post, i) => (
               <Grid item key={post.slug} xs={12} sm={6} md={4}>
                 {kind === 'project' ? (
-                  <ProjectCard project={post} />
+                  <ProjectCard project={post} headingComponent="h2" priority={i === 0} />
                 ) : (
-                  <BlogCard post={post} />
+                  <BlogCard post={post} headingComponent="h2" priority={i === 0} />
                 )}
               </Grid>
             ))}

@@ -155,6 +155,7 @@ export default function SpeakingTable({ engagements }) {
                     value={filters.date}
                     onChange={(e) => handleFilterChange('date', e.target.value)}
                     displayEmpty
+                    inputProps={{ 'aria-label': 'Filter by date' }}
                   >
                     <MenuItem value="">All Dates</MenuItem>
                     {uniqueMonths.map(month => (
@@ -186,6 +187,7 @@ export default function SpeakingTable({ engagements }) {
                     value={filters.location}
                     onChange={(e) => handleFilterChange('location', e.target.value)}
                     displayEmpty
+                    inputProps={{ 'aria-label': 'Filter by location' }}
                   >
                     <MenuItem value="">All Locations</MenuItem>
                     {uniqueLocations.map(location => (
@@ -208,6 +210,7 @@ export default function SpeakingTable({ engagements }) {
                     value={filters.eventType}
                     onChange={(e) => handleFilterChange('eventType', e.target.value)}
                     displayEmpty
+                    inputProps={{ 'aria-label': 'Filter by type' }}
                   >
                     <MenuItem value="">All Types</MenuItem>
                     {uniqueEventTypes.map(type => (
@@ -230,6 +233,7 @@ export default function SpeakingTable({ engagements }) {
                     value={filters.status}
                     onChange={(e) => handleFilterChange('status', e.target.value)}
                     displayEmpty
+                    inputProps={{ 'aria-label': 'Filter by status' }}
                   >
                     <MenuItem value="">All Statuses</MenuItem>
                     <MenuItem value="Upcoming">Upcoming</MenuItem>
