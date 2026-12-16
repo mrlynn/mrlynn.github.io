@@ -1,0 +1,127 @@
+---
+title: "Your Own Models, on Your Own Mac"
+description: "Why I run open models locally with Ollama and oMLX, what each one is good at, and what you only learn about agents once you can see the whole request."
+date: "2026-12-16T18:00:00"
+author: "Michael Lynn"
+image: "/images/blog/local-models/cover.jpg"
+tags: ["local-llm", "ollama", "omlx", "mlx", "apple-silicon", "agents", "outrein"]
+---
+
+On December 14 I ran the same eight everyday coding jobs through three local models on
+one of my Macs. Fix a failing test. Add a command to a small CLI. Write tests for a
+module that had none. Convert a CSV export to JSON. Same harness, same machine, same
+prompts.
+
+qwen4 passed all eight in a little over four minutes. qwen3.5:9b passed five. qwen3:8b
+passed none, and it took 43 minutes to get there, timing out twice and getting
+stopped in a loop once.
+
+Their speeds weren't far apart, somewhere between 27 and 39 tokens a second. If I'd only
+looked at that number I'd have called them close. They weren't close at all, and I only know
+that because I could run the experiment myself, on my own hardware, as many times as I
+wanted, and look at every request that went out.
+
+That's most of why I run local models. Privacy and cost are real too, and I'll get to
+them. But the thing that keeps me at it is what I learn.
+
+## You can see everything
+
+When you call a cloud model through someone else's agent, a lot happens that you never
+see. The harness builds a system prompt, adds tool schemas, trims the history, retries
+a bad tool call, and then you get an answer. If it goes wrong you're guessing.
+
+With a model on your own Mac you can see all of it. That's why I built
+[Outrein](/projects/outrein), a harness for local models that keeps the exact request
+for every step: the messages, the tool schemas, the options, and the prompt and eval
+counts the server sent back. A few things jumped out once I could see them.
+
+The first one surprised me. An agent spends almost all of its tokens re-reading. On the
+write-tests job, qwen4 took 9 steps, read 49,000 prompt tokens and wrote 2,800. Every
+step sends the system prompt, the tools and the whole history again, and the reply is a
+small thing on the end. If you're picking a local server for agent work, how it handles
+that repeated prefix matters more than how fast it generates.
+
+The second was context windows. If the prompt is bigger than the window, Ollama drops
+the front of it and carries on. The model never knew your instructions were there, and
+nothing in the reply tells you. I had a bug in my own harness where the window was stuck
+at 8k, and the agent just got quietly worse. Nothing looked broken. That bug is why I
+built a bench that runs the same jobs before and after every change to the agent loop.
+
+The third was tool calls. Plenty of good open models don't have native tool calling, and
+the ones that do still send broken JSON sometimes. A harness can repair that, or tell the
+model what went wrong, or give up. Which one it does changes the result a lot, and you
+can't see which one happened unless the harness shows you.
+
+And when a model gets something wrong, you can look at the tokens. Ollama has returned
+log probabilities since 0.12.11, so you can see exactly where a reply hesitated, and
+that's usually close to where it went wrong.
+
+## Ollama and oMLX
+
+I use both, and they're good at different things.
+
+[Ollama](https://ollama.com) is where I start. You pull a model by its tag and it runs.
+It serves its own API on `localhost:11434`, and that API tells you a lot: which models
+are installed, their parameter count and quantization, whether they can see images or
+call tools, how long a model stays loaded, and how many tokens a prompt actually used.
+A harness can build a lot on that. It runs GGUF files, so a Hugging Face repo with only
+the original weights won't pull until someone has made a GGUF of it.
+
+[oMLX](https://omlx.ai) is an inference server built on Apple's MLX, and it's the one I
+reach for when I'm doing long agent runs on Apple silicon. It sits in the menu bar and
+serves an OpenAI-compatible API on `localhost:8000/v1`, so anything that speaks that
+shape can use it. The part that matters for agents is its KV cache. It keeps a hot tier
+in memory and spills a cold tier to the SSD, and when a new request starts with a prefix
+it has seen, it restores it instead of computing it again. Even after a restart. Given how
+much of an agent's work is re-reading the same prefix, that's the feature I care about.
+You can also pin the models you use every day and let it unload heavier ones when memory
+gets tight.
+
+oMLX needs macOS 15 and Apple silicon. If you're not there, Ollama is the place to start.
+
+Both on one machine is fine, but memory is shared. When I wired my agent fleet to
+[oMLX on an M5 Max with 64GB](/blog/wire-grok-bot-to-local-llm), I learned to unload
+Ollama's models before loading a big one in oMLX, or spend the evening listening to the
+fans.
+
+## Privacy, and what it costs
+
+The privacy case is simple. Some prompts shouldn't leave the laptop: customer notes, a
+half-finished demo script, a contract you're reading. With a local model, the prompt and
+the answer stay on the machine.
+
+Cost is less simple than people make it sound. Local isn't free, it just moves the bill to
+your electricity and your hardware. So Outrein estimates both sides for a run: watt-hours
+and what that power cost, and what the same tokens would have cost at public list prices.
+It labels every number as an estimate unless the Mac could actually measure it.
+
+## What it can't do
+
+A 4-bit model on a laptop is not a frontier cloud model. The qwen3:8b result above is a
+real one, and it's not unusual. Small models wander, loop, and give up on tool calls that
+a bigger model handles without thinking about it. Memory is the hard ceiling. And you
+become the ops team: updates, downloads, and checking whether the server is even running.
+
+So I don't run everything locally. I still send most of my work to cloud models. Local is
+for the jobs where privacy matters, for demos where I want to show the model really ran
+on my laptop, and for learning, which is where I get the most out of it.
+
+## Getting started
+
+Install Ollama and pull a model that fits your memory. Something in the 8 to 9 billion
+parameter range is a reasonable first try on a 16GB Mac. If you're on Apple silicon and
+macOS 15, install oMLX too:
+
+```bash
+brew tap jundot/omlx https://github.com/jundot/omlx
+brew install jundot/omlx/omlx
+omlx start
+curl http://localhost:8000/v1/models
+```
+
+Then point a harness at them. In [Outrein](https://outrein.com), Ollama is found on its
+own, and oMLX goes in as an OpenAI-compatible server at `http://localhost:8000/v1` with the
+API key from `~/.omlx/settings.json`.
+
+After that, run the same small job on two models and look at the runs side by side. That
+was the first thing I did, and it's still the thing that teaches me the most.

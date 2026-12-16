@@ -29,7 +29,7 @@ export default async function Home() {
   const [posts, talks] = await Promise.all([getAllPosts(), getSpeakingSummaries()]);
 
   // Every project and essay, newest first. Placement comes from frontmatter
-  // (see src/lib/curation.js): six featured tiles, then a short list per
+  // (see src/lib/curation.js): seven featured tiles, then a short list per
   // collection. Archived projects stay on /projects only.
   const items = posts.map(toShowcaseItem);
   const featured = featuredProjects(items);

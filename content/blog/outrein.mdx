@@ -1,0 +1,166 @@
+---
+title: "Outrein: An Agent Harness for the Models on Your Mac"
+name: "Outrein"
+description: "A native Mac app that turns the open-weight models you run with Ollama, LM Studio, MLX or oMLX into an agent, and shows you everything the harness and the model did along the way. Nothing leaves your Mac."
+date: "2026-12-16T12:00:00"
+author: "Michael Lynn"
+image: "/images/projects/outrein.jpg"
+tags: ["macOS", "Local LLM", "Ollama", "MLX", "Agents", "Tauri", "Rust", "React", "MCP"]
+color: "#2F6B4F"
+category: "project"
+placement: "featured"
+featuredOrder: 1
+collection: "ai"
+platform: "Mac app · Local models"
+summary: "An agent harness and model lab for the open models on your own Mac. It does real work with them, and it shows you every request it sent."
+private: false
+demoUrl: "https://outrein.com"
+screenshots: [
+  "/images/projects/outrein/home-light.webp",
+  "/images/projects/outrein/agent-run-light.webp",
+  "/images/projects/outrein/folder-ask-light.webp",
+  "/images/projects/outrein/compare-light.webp",
+  "/images/projects/outrein/runs-light.webp",
+  "/images/projects/outrein/journal-light.webp"
+]
+technologies: ["Tauri 2", "Rust", "React", "TypeScript", "Material UI", "SQLite", "Ollama", "MLX / oMLX", "LM Studio", "OpenAI-compatible APIs", "Model Context Protocol", "macOS Seatbelt"]
+caseStudy:
+  role: "Solo, with AI coding assistance. I designed and built the Mac app, its Rust core, the headless runner, the bench and outrein.com."
+  timeline: "Started December 10, 2026 under the name OpenHarness. Renamed Outrein, with outrein.com live, in December 2026."
+  status: "Version 0.1. The site is live at outrein.com. Builds are unsigned until I have a Developer ID."
+  problem: "Most agent tools are built around a cloud model, and a local model is the fallback. When a local model fails in one of them you can't tell why. Maybe the model was too weak. Maybe the context window filled and the front of the prompt got dropped. Maybe the tool call came back as broken JSON and the harness quietly gave up. I wanted a harness built for the models on my own Mac, one that does real work with them and keeps the whole record, so I could see which of those it was."
+  architecture:
+    - name: "Tauri 2 app with a Rust core"
+      detail: "React, TypeScript and Material UI for the window. Rust for the agent loop, the tools, the model clients and the sandbox. Everything is stored in SQLite on the Mac."
+    - name: "One model picker across servers"
+      detail: "Ollama through its own API. LM Studio, MLX (mlx_lm.server), oMLX, llama.cpp, vLLM or any other OpenAI-compatible server through one client. Servers that aren't running are skipped."
+    - name: "Tool calling for any model"
+      detail: "Native tool calling where the model has it, a prompt-based fallback that parses tool_call blocks where it doesn't, and an Auto mode that switches a model over the first time it reports no tool support."
+    - name: "Tools inside a sandbox, behind permissions"
+      detail: "File tools are confined to the chat's folder. run_shell is wrapped in macOS Seatbelt so it can only write inside the workspace and /tmp. Every tool is Allow, Ask or Deny, with shell rules and hooks checked before a call runs."
+    - name: "Runs debugger"
+      detail: "Each model step keeps the exact request: messages, tool schemas and options, plus Ollama's prompt and eval counts. A context meter shows what filled the window, and you can fork from any step with an edit."
+    - name: "Model Lab and bench"
+      detail: "Probes that fingerprint a model on this Mac, a side-by-side compare, a harness A/B lab that shows the noise, and a 20-task everyday bench that runs through the same headless agent loop as the app."
+  decisions:
+    - "No cloud model required for any feature. An API key is only for a server of your own."
+    - "Anything that leaves the Mac, like web search or a remote MCP server, starts off or on Ask, and each request shows up as a step in Runs."
+    - "Writes, shell and the web ask first. Changeset review can stage every edit so you apply or reject a file or a single hunk."
+    - "Every cost and energy number is labelled as an estimate or a measurement, with the assumptions one click away."
+    - "An experiment card records the model digest, quantization, harness settings, chip, memory and OS. A re-run elsewhere is called similar or different, never identical."
+  outcome:
+    - "On a December 14 bench run on one of my Macs, qwen4 passed 8 of 8 everyday tasks in about four minutes. qwen3.5:9b passed 5 of 8. qwen3:8b passed none and took 43 minutes. Same harness, same machine."
+    - "The bench runs before and after a change to the agent loop, so a regression like a context window stuck at 8k shows up there before it shows up in a chat."
+---
+
+# Outrein: An Agent Harness for the Models on Your Mac
+
+**Site:** [outrein.com](https://outrein.com) · **Platform:** macOS 13 and later · **Status:** version 0.1, free
+
+Outrein is a native Mac app that takes the open-weight models you already run with Ollama,
+LM Studio, MLX or oMLX and turns them into an agent. It reads and writes files, runs
+commands, can use the apps on your Mac, and asks before it does anything you haven't
+allowed. Nothing leaves the Mac unless you say so.
+
+It's also a lab. Most of the app is there so you can see what the model and the harness
+are actually doing: what got sent, what filled the context window, where a reply
+hesitated, and why a tool call broke.
+
+It used to be called OpenHarness.
+
+<ScreenshotSlideshow
+  screenshots={[
+    "/images/projects/outrein/home-light.webp",
+    "/images/projects/outrein/agent-run-light.webp",
+    "/images/projects/outrein/folder-ask-light.webp",
+    "/images/projects/outrein/compare-light.webp",
+    "/images/projects/outrein/runs-light.webp",
+    "/images/projects/outrein/journal-light.webp"
+  ]}
+  title="Outrein on macOS"
+/>
+
+## The agent
+
+Turn on Tools and the model works in a loop until it has an answer. It lists, reads,
+searches and edits files in the chat's folder, runs shell commands, and fetches pages.
+Every step is a card you can open, with the arguments it sent and what came back.
+
+The shell runs inside a macOS Seatbelt sandbox, so it can write in the workspace and
+`/tmp` and nowhere else. Reads are allowed by default. Writes, shell and the web ask
+first. Return allows a call once and Esc denies it. If you'd rather review edits as a
+batch, changeset review stages them and shows you one diff at the end of the turn, and
+you can apply or reject the whole thing, a file, or a single hunk. Revert this turn puts
+the originals back.
+
+A chat can also move into its own Git worktree on an `outrein/<chat>` branch, so the
+agent's edits stay off your checkout until you commit the files you applied.
+
+Around the loop there's most of what you'd expect from a modern harness: MCP servers
+(paste the JSON you already use in Claude Desktop or Cursor), skills and slash commands,
+subagents with their own clean context, hooks, profiles, and project wikis the model
+keeps up to date. All of it runs on the local model.
+
+## Any model can call tools
+
+This is the part I spent the most time on. Plenty of good open models don't have native
+tool calling, and the ones that do don't always produce valid JSON. So each model gets a
+mode: Native, Prompt, or Auto. Prompt describes the tools in the system prompt and parses
+`<tool_call>` blocks out of the reply. Auto starts native and switches a model to Prompt
+the first time it says it can't do tools.
+
+When a tool call doesn't parse, the error goes back to the model instead of being run,
+and the repair is logged. The Failures filter in Runs collects every one of those across
+runs. You find out pretty quickly which models need the help.
+
+## Model Lab
+
+The Explore tab reads your installed Ollama models and Hugging Face model cards and
+explains them in plain language: architecture, parameter count, context length,
+quantization, the chat template, and whether it will fit in this Mac's memory. A repo
+that only has the original weights says that Ollama needs a GGUF and lists a few
+versions that would fit, instead of offering a pull that can't work.
+
+Fingerprint runs a suite of probes and draws a radar of how the model actually behaved
+on this machine: instruction following, JSON, tool calling, reasoning, code, long-context
+recall, refusal, verbosity and speed. Compare overlays two to four of those and streams
+one prompt to all of them. Token lens shows each reply token by token, with a heavy
+underline where the model hesitated, which is usually where it goes wrong.
+
+The Lab tab is an A/B test for the harness itself. One model, two variants that differ
+in one dial, repeated N times, with the mean, the spread, and whether the gap is inside
+the noise.
+
+## Runs
+
+Runs is a debugger. Every model step keeps the exact request that went out: the
+messages, the tool schemas and the options. A context meter shows how much of the window
+was system prompt, tools, history and reply, and it flags a prompt that Ollama truncated.
+You can step through a run on a timeline and fork from any step with an edit, a
+different system prompt or a different temperature, and the fork runs on a copy of the
+workspace.
+
+A cost chip estimates watt-hours and electricity for a run, and what the same tokens
+would have cost at public list prices. It's labelled as an estimate unless the Mac could
+actually measure it.
+
+## How it's built
+
+Tauri 2 with a Rust core and a React, TypeScript and Material UI front end. Chats,
+probes, cards, runs and the leaderboard live in SQLite on the Mac. Ollama gets its own
+client, and LM Studio, `mlx_lm.server`, oMLX, llama.cpp and vLLM share an
+OpenAI-compatible one. There's a headless runner too (`outrein run`), which is what the
+bench uses, so the bench exercises the same agent loop, tools and context handling as
+the app.
+
+The bench is 20 small everyday jobs: fix a failing test, add a command to a CLI, write
+tests for an untested module, convert a CSV to JSON. Each one has an automatic pass/fail
+check. I run it before and after changes to the agent loop and compare against a saved
+baseline.
+
+## Why local
+
+I wrote a longer piece on this:
+[Your Own Models, on Your Own Mac](/blog/local-models-on-your-mac). The short version is
+that a model on your own machine is the only one where you can see the whole request,
+and once you can see it you learn a lot about what agents are really doing.
