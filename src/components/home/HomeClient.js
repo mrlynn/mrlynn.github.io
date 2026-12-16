@@ -8,7 +8,7 @@ import { MotionBox, revealOnce } from '../common/motion';
 import { optimizedUrl, responsiveImgProps } from '../../lib/responsiveImage';
 
 /**
- * The home page, in six parts: a short introduction, six featured projects as
+ * The home page, in six parts: a short introduction, seven featured projects as
  * large tiles, a compact list of more work by collection, recent writing,
  * recent talks, and a way to get in touch.
  *
@@ -307,7 +307,7 @@ export default function HomeClient({ featured = [], groups = [], essays = [], ta
 
       {/* Selected work */}
       <Container maxWidth="lg" component="section" id="work" aria-labelledby="work-title" sx={{ pb: SECTION_PY, scrollMarginTop: '72px' }}>
-        <SectionTitle id="work-title" title="Selected work" sub="Six projects that are live today. Each one has a story and something you can try." />
+        <SectionTitle id="work-title" title="Selected work" sub="Seven projects that are live today. Each one has a story and something you can try." />
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0,1fr)', md: 'repeat(2, minmax(0,1fr))' }, gap: 2.5 }}>
           {featured.map((item, i) => (
             <FeatureTile key={item.slug} item={item} index={i} wide={i === 0 || (i === last && featured.length % 2 === 0)} />

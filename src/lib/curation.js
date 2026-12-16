@@ -1,7 +1,7 @@
 // What goes where on the site. Each project's frontmatter carries:
 //
 //   placement:     "featured" | "collection" | "archive"
-//   featuredOrder: 1-6, the order of the home page's Selected work tiles
+//   featuredOrder: 1-7, the order of the home page's Selected work tiles
 //   collection:    one of the COLLECTIONS keys below
 //   platform:      short label shown above the name ("Mac app")
 //   summary:       one or two sentences for tiles and lists
